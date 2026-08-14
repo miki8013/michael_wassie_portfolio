@@ -20,6 +20,7 @@ interface ProjectModalProps {
         features?: string[];
         github?: string;
         telegramBot?: boolean;
+        playStore?: boolean;
     } | null;
     isOpen: boolean;
     onClose: () => void;
@@ -283,7 +284,7 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
                                     rel="noopener noreferrer"
                                     className="flex-1 px-5 py-3 bg-[var(--accent)] text-white font-bold rounded-lg hover:bg-[var(--accent-secondary)] transition-all flex items-center justify-center gap-2 text-sm"
                                 >
-                                    {project.telegramBot ? 'Open in Telegram' : 'Visit Project'}
+                                    {project.telegramBot ? 'Open in Telegram' : project.playStore ? 'View on Play Store' : 'Visit Project'}
                                     <ExternalLink size={15} />
                                 </a>
                                 {project.github && (

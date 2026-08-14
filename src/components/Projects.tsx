@@ -6,6 +6,30 @@ import ProjectModal from './ProjectModal';
 
 const featuredProjects = [
   {
+    title: "PharmaET",
+    description: "Mobile application for ordering health, beauty, and wellness products in Ethiopia. Browse daily supplements, skincare, and essential medicines with detailed product guides including usage instructions, dosage recommendations, and safety warnings.",
+    problem: "Accessing health essentials in Ethiopia often means long queues and visiting multiple stores — a real challenge for elderly individuals, busy professionals, or anyone managing ongoing health needs.",
+    solution: "PharmaET provides a seamless digital platform for ordering health and wellness products with reliable door-to-door delivery. The app covers everything from pharmaceuticals to daily essentials, with an admin APK for full backend control over inventory, orders, and customer support.",
+    features: [
+      "Wide Category Browsing: Daily supplements, skincare, and essential medicines in one place.",
+      "Detailed Product Guides: Usage instructions, dosage recommendations, and safety warnings.",
+      "Simple Cart & Order Management: Streamlined checkout with support for local payment methods like bank transfers.",
+      "Admin APK: Separate admin application for managing products, orders, and customers.",
+      "Order History & Reviews: Track past orders and leave product reviews.",
+      "Customer Support Chat: Built-in chat for direct customer assistance.",
+    ],
+    images: [
+      "/Pharmaet_app/hoem.webp",
+      "/Pharmaet_app/cart.webp",
+      "/Pharmaet_app/cart3.webp",
+      "/Pharmaet_app/payment.webp",
+      "/Pharmaet_app/map.webp",
+      "/Pharmaet_app/lang4.webp",
+    ],
+    link: "https://play.google.com/store/apps/details?id=com.pharmaet.app",
+    playStore: true,
+  },
+  {
     title: "QuickRunner",
     description: "Multi-shop ordering platform where customers browse inventory across local stores and place orders via WhatsApp. Built the full MERN stack: product catalog, cart system, runner assignment, and a shop owner dashboard for managing stock and deliveries.",
     problem: "Customers couldn't see what local shops had in stock without physically going there. Shop owners had no way to manage orders digitally or coordinate deliveries.",
@@ -77,20 +101,6 @@ const featuredProjects = [
     link: "https://zemen-events.netlify.app",
   },
   {
-    title: "pharmaET",
-    description: "Delivery platform for pharmacies and daily essentials. Flutter mobile app currently in release testing. Built the backend API, product catalog, and order management system.",
-    problem: "Accessing health essentials in Addis Ababa often involves long queues and the inconvenience of physically visiting multiple stores, especially challenging for elderly individuals or busy professionals.",
-    solution: "pharmaET provides a seamless digital platform for ordering health essentials with reliable door-to-door delivery. A Flutter mobile app is currently in release testing.",
-    features: [
-      "Health Essentials Delivery: Pharmaceuticals and wellness products delivered.",
-      "Daily Needs Platform: Comprehensive catalog for everyday necessities.",
-      "Reliable Coverage: Delivery across Addis Ababa with tracking.",
-      "Queue-Free Experience: Skip the lines and wait from home.",
-    ],
-    images: ["/pharmaET/pharmaet_homepage.png", "/pharmaET/pharmaEt_footer.png"],
-    link: "https://pharmaet.com",
-  },
-  {
     title: "Global Weather Bot",
     description: "Telegram bot that returns real-time weather and 5-day forecasts for any location. Handles typos via a geocoding search-and-pick flow. Built-in rate limiting (5 req/min per user), input sanitization, and a health endpoint for uptime monitoring.",
     problem: "Users often struggle with location typos when requesting weather, leading to failed queries and poor UX. Traditional bots lack intuitive location selection.",
@@ -135,10 +145,10 @@ const additionalProjects = [
 ];
 
 const projectMeta: Record<string, { stack: string; role: string }> = {
+  "PharmaET":          { stack: "FLUTTER, NODE.JS, REST API",     role: "BACKEND + MOBILE DEV"   },
   "QuickRunner":       { stack: "MERN STACK, WHATSAPP API",       role: "FULL STACK DEVELOPMENT" },
   "Fresh Fashion":     { stack: "NEXT.JS, MONGODB, WHATSAPP",     role: "FULL STACK DEVELOPMENT" },
   "Zemen Events":      { stack: "REACT, NODE.JS, POSTGRESQL",     role: "FULL STACK DEVELOPMENT" },
-  "pharmaET":          { stack: "FLUTTER, NODE.JS, REST API",     role: "BACKEND + MOBILE DEV"   },
   "Global Weather Bot":{ stack: "NODE.JS, TELEGRAM API",          role: "BOT DEVELOPMENT"        },
   "Quesa ChatBot":     { stack: "NODE.JS, TELEGRAM BOT API",      role: "BOT DEVELOPMENT"        },
 };

@@ -111,10 +111,10 @@ const Hero = () => {
           {doubled.map((item, i) => (
             <span
               key={i}
-              className="tech-text text-white px-8 whitespace-nowrap text-xs"
+              className="tech-text px-8 whitespace-nowrap text-xs text-[var(--text-secondary)]"
             >
               {item}
-              <span className="ml-8 text-white/50">✦</span>
+              <span className="ml-8 text-[var(--accent)] opacity-60">✦</span>
             </span>
           ))}
         </div>

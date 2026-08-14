@@ -193,21 +193,37 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className={className}
+    <div
       style={{
-        position:      "absolute",
-        inset:         0,
-        width:         "100%",
-        height:        "100%",
-        zIndex:        0,
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        zIndex: 0,
         pointerEvents: "none",
-        display:       "block",
-        opacity:       isReady ? 1 : 0,
-        transition:    "opacity 0.3s ease",
+        opacity: isReady ? 1 : 0,
+        transition: "opacity 0.3s ease",
+        // Wave-shaped fade at the bottom using a mask.
+        // The SVG encodes a gradient that is opaque at the top and dissolves
+        // along a wave curve toward the bottom — grid just fades out, no hard edge.
+        maskImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='fade' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='white' stop-opacity='1'/%3E%3Cstop offset='60%25' stop-color='white' stop-opacity='1'/%3E%3Cstop offset='100%25' stop-color='white' stop-opacity='0'/%3E%3C/linearGradient%3E%3CclipPath id='wc' clipPathUnits='objectBoundingBox'%3E%3Cpath d='M0,0 L1,0 L1,0.75 C0.83,0.95 0.67,0.72 0.5,0.88 C0.33,1.0 0.17,0.78 0,0.9 Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width='1' height='1' fill='url(%23fade)' clip-path='url(%23wc)'/%3E%3C/svg%3E")`,
+        WebkitMaskImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='fade' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='white' stop-opacity='1'/%3E%3Cstop offset='60%25' stop-color='white' stop-opacity='1'/%3E%3Cstop offset='100%25' stop-color='white' stop-opacity='0'/%3E%3C/linearGradient%3E%3CclipPath id='wc' clipPathUnits='objectBoundingBox'%3E%3Cpath d='M0,0 L1,0 L1,0.75 C0.83,0.95 0.67,0.72 0.5,0.88 C0.33,1.0 0.17,0.78 0,0.9 Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width='1' height='1' fill='url(%23fade)' clip-path='url(%23wc)'/%3E%3C/svg%3E")`,
+        maskSize: "100% 100%",
+        WebkitMaskSize: "100% 100%",
       }}
-    />
+    >
+      <canvas
+        ref={canvasRef}
+        className={className}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          display: "block",
+        }}
+      />
+    </div>
   );
 };
 

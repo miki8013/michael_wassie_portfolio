@@ -34,23 +34,19 @@ const skills = [
     name: "Docker / CI-CD",
     detail: "Containerized apps for consistent deployments. Set up basic pipelines on GitHub Actions for auto-deploy to Vercel and VPS.",
   },
-  {
-    name: "Odoo / ERP",
-    detail: "Implemented and customized Odoo for business clients. CRM setup, inventory modules, and workflow automation.",
-  },
 ];
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-20 px-6">
-      <div className="container mx-auto max-w-6xl">
+    <section id="skills" className="py-24 px-6">
+      <div className="container mx-auto max-w-5xl">
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-14"
+          className="mb-20"
         >
           <span className="accent-line mb-4" />
           <h2 className="main-title text-5xl md:text-7xl lg:text-8xl text-[var(--text-primary)]">
@@ -58,22 +54,25 @@ const Skills = () => {
           </h2>
         </motion.div>
 
-        <div className="divide-y divide-[var(--border-color)]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-14">
           {skills.map((skill, index) => (
             <motion.div
               key={skill.name}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: index * 0.04 }}
-              className="group grid grid-cols-1 md:grid-cols-[220px_1fr] gap-2 md:gap-12 py-6 hover:bg-[var(--accent)]/3 transition-colors duration-150 px-2 -mx-2"
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              className="group space-y-2"
             >
-              <span className="font-bold text-[var(--text-primary)] text-sm md:text-base group-hover:text-[var(--accent)] transition-colors duration-150">
-                {skill.name}
-              </span>
-              <span className="text-[var(--text-secondary)] text-sm leading-relaxed">
+              <div className="flex items-center gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] flex-shrink-0 mt-0.5" />
+                <span className="font-bold text-[var(--text-primary)] text-base group-hover:text-[var(--accent)] transition-colors duration-200">
+                  {skill.name}
+                </span>
+              </div>
+              <p className="text-[var(--text-secondary)] text-sm leading-relaxed pl-4">
                 {skill.detail}
-              </span>
+              </p>
             </motion.div>
           ))}
         </div>
