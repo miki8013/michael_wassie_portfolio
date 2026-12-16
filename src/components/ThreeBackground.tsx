@@ -151,8 +151,11 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
 
         // Slow ambient wave — breathes Z in and out (no sideways travel)
         // Spatial shape is fixed; amplitude pulses over time
-        const shape   = Math.sin(x * 0.55) * Math.cos(y * 0.45);
-        const ambient = shape * (0.5 + 0.5 * Math.sin(t * 0.8)) * 1.2;
+        // Full-width travelling wave: rows of crests roll across the whole
+        // section, so the pattern is visible at the edges as well as the centre.
+        const wave1   = Math.sin(x * 0.7 - t * 1.4);
+        const wave2   = Math.sin(y * 0.9 + x * 0.25 - t * 0.9) * 0.5;
+        const ambient = (wave1 + wave2) * 0.9;
 
         // Mouse/touch ripple — gaussian bell on Z, cosine rings spreading out
         // On mobile, only show ripple after user interaction
