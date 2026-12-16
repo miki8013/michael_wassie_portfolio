@@ -25,8 +25,9 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     // ── Perspective camera ─────────────────────────────────────────────────
     // FOV 60, camera at z=10
     // visible half-height at z=0: tan(30°) * 10 = 5.77
-    const FOV      = 60;
-    const CAM_Z    = 10;
+    // Narrower FOV and camera further back = much less side-stretching of the wave
+    const FOV      = 35;
+    const CAM_Z    = 18;
     const HALF_H   = Math.tan((FOV / 2) * (Math.PI / 180)) * CAM_Z; // ~5.77
     const getHalfW = () => HALF_H * (W / H);
 
@@ -155,7 +156,7 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
         // section, so the pattern is visible at the edges as well as the centre.
         const wave1   = Math.sin(x * 0.7 - t * 1.4);
         const wave2   = Math.sin(y * 0.9 + x * 0.25 - t * 0.9) * 0.5;
-        const ambient = (wave1 + wave2) * 0.9;
+        const ambient = (wave1 + wave2) * 0.6;
 
         // Mouse/touch ripple — gaussian bell on Z, cosine rings spreading out
         // On mobile, only show ripple after user interaction
@@ -167,7 +168,7 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
         const shouldShowRipple = isMobile ? hasInteracted : true;
         const ripple =
           shouldShowRipple && dist < R * 2
-            ? 2.2 *
+            ? 0.9 *
               Math.exp((-dist * dist) / (R * R * 0.5)) *
               Math.cos(dist * 2.8 - t * 6)
             : 0;
