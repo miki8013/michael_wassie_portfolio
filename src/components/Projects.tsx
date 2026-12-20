@@ -201,7 +201,7 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
           <img
             src={project.images?.[0] || '/placeholder.jpg'}
             alt={project.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover rounded-2xl"
           />
         </div>
         {/* Text */}
@@ -229,7 +229,7 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
           <img
             src={project.images?.[0] || '/placeholder.jpg'}
             alt={project.title}
-            className="w-[90%] h-full object-cover mx-auto block"
+            className="w-full h-full object-cover rounded-2xl"
           />
 
         </motion.div>
