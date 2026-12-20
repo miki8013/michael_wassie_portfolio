@@ -144,6 +144,14 @@ const additionalProjects = [
   },
 ];
 
+const ALL_PROJECTS: any[] = [...featuredProjects, ...additionalProjects];
+
+const DIRECTORY = [
+  { label: "Web apps", names: ["QuickRunner", "Fresh Fashion", "Zemen Events"] },
+  { label: "Mobile", names: ["PharmaET"] },
+  { label: "Bots", names: ["Global Weather Bot", "Quesa ChatBot"] },
+];
+
 const projectMeta: Record<string, { stack: string; role: string }> = {
   "PharmaET":          { stack: "FLUTTER, NODE.JS, REST API",     role: "BACKEND + MOBILE DEV"   },
   "QuickRunner":       { stack: "MERN STACK, WHATSAPP API",       role: "FULL STACK DEVELOPMENT" },
@@ -382,6 +390,35 @@ const Projects = () => {
               }}
             />
           ))}
+        </div>
+
+        {/* Project directory – grouped by category, opens the case study */}
+        <div className="mt-24 border-t border-[var(--border-color)] pt-10">
+          <p className="tech-text mb-8 text-xs tracking-[0.3em] text-[var(--accent)]">Project directory</p>
+          <div className="grid gap-10 md:grid-cols-3">
+            {DIRECTORY.map((cat) => (
+              <div key={cat.label}>
+                <h4 className="mb-4 text-sm font-bold text-[var(--text-secondary)]">{cat.label}</h4>
+                <ul className="space-y-3">
+                  {cat.names.map((name) => {
+                    const proj = ALL_PROJECTS.find((x) => x.title === name);
+                    if (!proj) return null;
+                    return (
+                      <li key={name}>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(proj)}
+                          className="main-title text-2xl text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
+                        >
+                          {proj.title} →
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Load more */}

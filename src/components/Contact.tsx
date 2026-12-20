@@ -1,8 +1,20 @@
 "use client";
+import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Github, Linkedin, ArrowRight } from 'lucide-react';
 
 const Contact = () => {
+    const [form, setForm] = useState({ name: '', email: '', budget: '', message: '' });
+
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const subject = `Project inquiry from ${form.name}`;
+        const body = `Budget: ${form.budget || 'not specified'}\n\n${form.message}\n\nFrom: ${form.name} <${form.email}>`;
+        window.location.href = `mailto:wassiemiki@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+
+    const input = "rounded border border-[var(--border-color)] bg-transparent px-4 py-3 text-[var(--text-primary)] outline-none focus:border-[var(--accent)]";
+
     return (
         <section id="contact" className="py-10 px-6">
             <div className="container mx-auto max-w-6xl">
@@ -45,6 +57,43 @@ const Contact = () => {
                             LinkedIn
                         </motion.a>
                     </div>
+
+                    {/* Project inquiry form – opens a pre-filled email */}
+                    <form
+                        onSubmit={handleSubmit}
+                        className="mx-auto w-full max-w-xl text-left space-y-4 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] p-6 sm:p-8"
+                        aria-label="Project inquiry"
+                    >
+                        <p className="tech-text text-xs tracking-[0.3em] text-[var(--accent)]">Start a project</p>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--text-secondary)]">
+                                Name
+                                <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} />
+                            </label>
+                            <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--text-secondary)]">
+                                Email
+                                <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={input} />
+                            </label>
+                        </div>
+                        <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--text-secondary)]">
+                            Budget
+                            <select value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className={input + " bg-[var(--card-bg)]"}>
+                                <option value="">Select a range</option>
+                                <option>Under $1,000</option>
+                                <option>$1,000 – $5,000</option>
+                                <option>$5,000 – $15,000</option>
+                                <option>$15,000+</option>
+                            </select>
+                        </label>
+                        <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--text-secondary)]">
+                            What would you like to build?
+                            <textarea required rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={input + " resize-y"} />
+                        </label>
+                        <button type="submit" className="w-full rounded bg-[var(--accent)] px-8 py-4 font-bold text-white transition-colors duration-200 hover:bg-[var(--accent-secondary)] sm:w-auto">
+                            Send inquiry
+                        </button>
+                        <p className="text-xs text-[var(--text-secondary)]">Opens your email app with the inquiry ready to send.</p>
+                    </form>
 
                     {/* Information Grid */}
                     <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8 pt-10">
