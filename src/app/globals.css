@@ -48,6 +48,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Hero tile wall: one full loop of tiles moves left, rows alternate direction */
+@keyframes tile-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
 /* ─── Orb glow animations ─── */
 @keyframes orb-1 {
   0%   { background-position: 75% 70%, 20% 30%; }

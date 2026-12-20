@@ -1,25 +1,10 @@
 "use client";
-import { useRef, useState } from 'react';
-import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import ProjectModal from './ProjectModal';
 
-export type Project = {
-  title: string;
-  description: string;
-  problem?: string;
-  solution?: string;
-  mission?: string;
-  vision?: string;
-  values?: string[];
-  features: string[];
-  images: string[];
-  link: string;
-  playStore?: boolean;
-  telegramBot?: boolean;
-};
-
-const featuredProjects: Project[] = [
+const featuredProjects = [
   {
     title: "PharmaET",
     description: "Mobile application for ordering health, beauty, and wellness products in Ethiopia. Browse daily supplements, skincare, and essential medicines with detailed product guides including usage instructions, dosage recommendations, and safety warnings.",
@@ -134,7 +119,7 @@ const featuredProjects: Project[] = [
   },
 ];
 
-const additionalProjects: Project[] = [
+const additionalProjects = [
   {
     title: "Quesa ChatBot",
     description: "Telegram support bot with FAQ matching that tolerates typos using Levenshtein distance. Routes complex issues to human agents via a round-robin load balancer. Handles 8 guided flows: OTP help, payment issues, order tracking, cancellations. No commands needed.",
@@ -159,21 +144,6 @@ const additionalProjects: Project[] = [
   },
 ];
 
-const ALL_PROJECTS: Project[] = [...featuredProjects, ...additionalProjects];
-
-type Category = "All" | "Web apps" | "Mobile" | "Bots";
-
-const CATEGORY_OF: Record<string, Category> = {
-  "PharmaET": "Mobile",
-  "QuickRunner": "Web apps",
-  "Fresh Fashion": "Web apps",
-  "Zemen Events": "Web apps",
-  "Global Weather Bot": "Bots",
-  "Quesa ChatBot": "Bots",
-};
-
-const CATEGORIES: Category[] = ["All", "Web apps", "Mobile", "Bots"];
-
 const projectMeta: Record<string, { stack: string; role: string }> = {
   "PharmaET":          { stack: "FLUTTER, NODE.JS, REST API",     role: "BACKEND + MOBILE DEV"   },
   "QuickRunner":       { stack: "MERN STACK, WHATSAPP API",       role: "FULL STACK DEVELOPMENT" },
@@ -183,152 +153,236 @@ const projectMeta: Record<string, { stack: string; role: string }> = {
   "Quesa ChatBot":     { stack: "NODE.JS, TELEGRAM BOT API",      role: "BOT DEVELOPMENT"        },
 };
 
-// Card that tilts toward the cursor — a real pointer interaction, not just a hover color change.
-const TiltCard = ({
-  project,
-  onOpen,
-}: {
-  project: Project;
-  onOpen: () => void;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-  const glowX = useMotionValue(50);
-  const glowY = useMotionValue(50);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    rotateY.set((px - 0.5) * 14);
-    rotateX.set((0.5 - py) * 14);
-    glowX.set(px * 100);
-    glowY.set(py * 100);
-  };
-
-  const handleMouseLeave = () => {
-    rotateX.set(0);
-    rotateY.set(0);
-  };
+const ProjectCard = ({ project, index, onClick }: { project: any; index: number; onClick: () => void }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.85);
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!cardRef.current) return;
+      
+      const rect = cardRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const cardCenter = rect.top + rect.height / 2;
+      const viewportCenter = windowHeight / 2;
+      
+      // Distance from center of viewport
+      const distance = Math.abs(cardCenter - viewportCenter);
+      const maxDistance = windowHeight;
+      
+      // Scale from 0.75 (far) to 1 (centered)
+      const newScale = Math.max(0.75, 1 - (distance / maxDistance) * 0.25);
+      setScale(newScale);
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Initial check
+    
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const meta = projectMeta[project.title] ?? { stack: "WEB DEVELOPMENT", role: "FULL STACK" };
-  const category = CATEGORY_OF[project.title] ?? "Web apps";
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onClick();
+  };
+
+  const actions = (
+    <div className="flex flex-wrap items-center gap-4 pt-2">
+      <span className="tech-text inline-flex items-center gap-2 text-xs text-[var(--accent)] transition-all duration-300 group-hover:gap-3">
+        View case study <ArrowUpRight size={14} />
+      </span>
+      {project.link && (
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="tech-text text-xs text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
+        >
+          Visit live ↗
+        </a>
+      )}
+    </div>
+  );
 
   return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onClick={onOpen}
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      whileHover={{ scale: 1.02 }}
-      transition={{ type: "spring", stiffness: 200, damping: 20 }}
-      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)]"
+    <div 
+      ref={cardRef}
+      className="w-full py-6 md:py-12 transition-transform duration-500 ease-out flex justify-center"
+      style={{ transform: `scale(${scale})`, transformOrigin: 'center center' }}
     >
-      {/* Cursor-follow glow, visible only on hover */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background: `radial-gradient(260px circle at ${glowX}% ${glowY}%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%)`,
-        }}
-      />
-
-      <div className="relative aspect-[16/10] w-full overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 z-20 flex h-7 items-center gap-2 bg-gray-900/90 px-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-          <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-          <span className="h-2.5 w-2.5 rounded-full bg-green-500" />
-          <div className="mx-2 h-4 flex-1 truncate rounded bg-gray-700 px-2 font-mono text-[9px] leading-4 text-gray-400">
-            {project.link.replace(/^https?:\/\//, '')}
+      {/* Mobile layout: stacked card */}
+      <div className="flex flex-col lg:hidden w-full cursor-pointer group px-4" onClick={handleClick}>
+        {/* Image */}
+        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-none shadow-xl mb-5">
+          <div className="absolute top-0 left-0 right-0 h-7 bg-gray-800 flex items-center px-3 gap-2 z-10">
+            <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
+            <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+            <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
+            <div className="flex-1 mx-2 h-4 rounded bg-gray-700 flex items-center px-2">
+              <span className="text-gray-400 text-[8px] font-mono truncate">{project.link}</span>
+            </div>
           </div>
+          <img
+            src={project.images?.[0] || '/placeholder.jpg'}
+            alt={project.title}
+            className="w-full h-full object-cover pt-7"
+          />
         </div>
-        <img
-          src={project.images?.[0] || '/placeholder.jpg'}
-          alt={project.title}
-          className="h-full w-full object-cover pt-7 transition-transform duration-500 ease-out group-hover:scale-[1.06]"
-        />
-        <span className="tech-text absolute right-3 top-10 z-20 rounded-full bg-black/60 px-3 py-1 text-[10px] tracking-widest text-white">
-          {category.toUpperCase()}
-        </span>
+        {/* Text */}
+        <div className="space-y-3">
+          <h3 className="main-title text-4xl text-[var(--text-primary)]">{project.title}</h3>
+          <div className="space-y-0.5 opacity-60">
+            <p className="tech-text text-xs text-[var(--text-secondary)]">{meta.stack}</p>
+            <p className="tech-text text-xs text-[var(--text-secondary)]">ROLE: {meta.role}</p>
+          </div>
+          <div className="w-10 h-0.5 bg-[var(--accent)]" />
+          {actions}
+        </div>
       </div>
 
-      <div className="relative z-20 flex flex-1 flex-col gap-3 p-6">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="main-title text-2xl leading-tight text-[var(--text-primary)] sm:text-3xl">
+      {/* Desktop layout: side by side */}
+      <div className="hidden lg:flex gap-10 items-start w-full cursor-pointer group" onClick={handleClick}>
+        {/* LEFT — Image (70%) with browser chrome */}
+        <motion.div 
+          className="relative w-[60%] aspect-[16/8] overflow-hidden rounded-none"
+          initial={{ opacity: 0, x: -100 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          {/* Browser chrome */}
+          <div className="absolute top-0 left-0 right-0 h-8 bg-gray-800 flex items-center px-3 gap-2 z-10">
+            <span className="w-3 h-3 rounded-full bg-red-500" />
+            <span className="w-3 h-3 rounded-full bg-yellow-400" />
+            <span className="w-3 h-3 rounded-full bg-green-500" />
+            <div className="flex-1 mx-3 h-5 rounded bg-gray-700 flex items-center px-2">
+              <span className="text-gray-400 text-[9px] font-mono truncate">{project.link}</span>
+            </div>
+          </div>
+
+          {/* Screenshot */}
+          <img
+            src={project.images?.[0] || '/placeholder.jpg'}
+            alt={project.title}
+            className="w-[90%] h-full object-cover pt-8 mx-auto block"
+          />
+
+        </motion.div>
+
+        {/* RIGHT — Text content (30%) - NO CARD, direct on background */}
+        <motion.div 
+          className="w-[30%] space-y-6"
+          initial={{ opacity: 0, x: 100 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+        >
+          <h3 className="main-title text-5xl text-[var(--text-primary)] leading-tight">
             {project.title}
           </h3>
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            aria-label={`Open ${project.title} live`}
-            className="shrink-0 rounded-full border border-[var(--border-color)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            <ExternalLink size={16} />
-          </a>
-        </div>
 
-        <p className="line-clamp-2 text-sm text-[var(--text-secondary)]">
-          {project.description}
-        </p>
+          <div className="space-y-1 opacity-60">
+            <p className="tech-text text-[var(--text-secondary)]">{meta.stack}</p>
+            <p className="tech-text text-[var(--text-secondary)]">ROLE: {meta.role}</p>
+          </div>
 
-        <div className="mt-1 flex flex-wrap gap-2">
-          {meta.stack.split(', ').map((tag) => (
-            <span
-              key={tag}
-              className="tech-text rounded-full border border-[var(--border-color)] px-3 py-1 text-[10px] tracking-wider text-[var(--text-secondary)]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-auto flex items-center gap-2 pt-3 text-sm font-bold text-[var(--accent)] transition-all duration-300 group-hover:gap-3">
-          View case study
-          <ArrowUpRight size={16} />
-        </div>
+          <div className="w-12 h-0.5 bg-[var(--accent)]" />
+          {actions}
+        </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
 const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [activeCategory, setActiveCategory] = useState<Category>("All");
-
-  const visibleProjects = ALL_PROJECTS.filter(
-    (p) => activeCategory === "All" || CATEGORY_OF[p.title] === activeCategory
-  );
-
+  const [selectedProject, setSelectedProject] = useState<(typeof featuredProjects)[0] | null>(null);
+  const [showMore, setShowMore] = useState(false);
+  const displayedProjects = showMore ? [...featuredProjects, ...additionalProjects] : featuredProjects;
+  
   const { scrollYProgress } = useScroll();
   const featuredX = useTransform(scrollYProgress, [0, 0.3], [-50, 0]);
   const projectsX = useTransform(scrollYProgress, [0, 0.3], [50, 0]);
+  const starRotation = useTransform(scrollYProgress, [0, 0.5], [0, 1440]);
 
   return (
-    <section id="projects" className="overflow-hidden py-20">
-      <div className="container mx-auto max-w-6xl px-4 md:px-6">
+    <>
+      <section id="projects" className="py-20 overflow-hidden">
+      <div className="w-full px-4 md:px-6 lg:px-0">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12"
+          className="mb-24"
         >
           <span className="accent-line mb-4" />
-          <div className="flex flex-col items-start">
-            <motion.h2
-              className="main-title text-5xl text-[var(--text-primary)] md:text-7xl lg:text-8xl"
+          <div className="flex flex-col items-start relative">
+            <motion.h2 
+              className="main-title text-5xl md:text-7xl lg:text-8xl text-[var(--text-primary)]"
               style={{ x: featuredX }}
             >
               Featured
             </motion.h2>
-            <motion.h2
-              className="main-title self-end text-5xl text-[var(--text-primary)] md:text-7xl lg:text-8xl"
+            <motion.div 
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden lg:block"
+              style={{ rotate: starRotation }}
+            >
+              <svg width="220" height="220" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="chromatic" x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
+                    
+                    {/* Sharp red channel — offset left */}
+                    <feOffset in="SourceGraphic" dx="-1.2" dy="0" result="rShift"/>
+                    <feColorMatrix in="rShift" type="matrix"
+                      values="1 0 0 0 0
+                              0 0 0 0 0
+                              0 0 0 0 0
+                              0 0 0 1 0" result="rChannel"/>
+
+                    {/* Sharp green channel — centered */}
+                    <feColorMatrix in="SourceGraphic" type="matrix"
+                      values="0 0 0 0 0
+                              0 1 0 0 0
+                              0 0 0 0 0
+                              0 0 0 1 0" result="gChannel"/>
+
+                    {/* Sharp blue channel — offset right */}
+                    <feOffset in="SourceGraphic" dx="1.2" dy="0" result="bShift"/>
+                    <feColorMatrix in="bShift" type="matrix"
+                      values="0 0 0 0 0
+                              0 0 0 0 0
+                              0 0 1 0 0
+                              0 0 0 1 0" result="bChannel"/>
+
+                    {/* Blend all three channels */}
+                    <feBlend in="rChannel" in2="gChannel" mode="screen" result="rg"/>
+                    <feBlend in="rg" in2="bChannel" mode="screen" result="rgb"/>
+
+                    {/* Soft outer glow only — very mild blur on top */}
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="softGlow"/>
+                    <feColorMatrix in="softGlow" type="matrix"
+                      values="1 0 0 0 0
+                              0 1 0 0 0
+                              0 0 1 0 0
+                              0 0 0 0.4 0" result="glowFaded"/>
+
+                    <feBlend in="rgb" in2="glowFaded" mode="screen"/>
+                  </filter>
+                </defs>
+                {/* 4-point star at full resolution */}
+                <path
+                  d="M50 5 L55.5 44.5 L95 50 L55.5 55.5 L50 95 L44.5 55.5 L5 50 L44.5 44.5 Z"
+                  fill="white"
+                  filter="url(#chromatic)"
+                />
+              </svg>
+            </motion.div>
+            <motion.h2 
+              className="main-title text-5xl md:text-7xl lg:text-8xl text-[var(--text-primary)] self-end"
               style={{ x: projectsX }}
             >
               Projects
@@ -336,39 +390,38 @@ const Projects = () => {
           </div>
         </motion.div>
 
-        {/* Category filter — a real interaction, not decoration */}
-        <div className="mb-10 flex flex-wrap gap-3">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`tech-text rounded-full border px-5 py-2 text-xs tracking-wider transition-colors duration-200 ${
-                activeCategory === cat
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                  : "border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              }`}
-            >
-              {cat.toUpperCase()}
-            </button>
+        {/* Projects with scroll-based scaling */}
+        <div className="space-y-4">
+          {displayedProjects.map((project, i) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={i}
+              onClick={() => {
+                console.log('Clicked project:', project.title);
+                setSelectedProject(project);
+              }}
+            />
           ))}
         </div>
 
-        {/* Project grid */}
-        <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project) => (
-            <motion.div
-              key={project.title}
-              layout
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 24 }}
-              transition={{ duration: 0.4 }}
+        {/* Load more */}
+        {!showMore && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="mt-20 flex justify-center"
+          >
+            <button
+              onClick={() => setShowMore(true)}
+              className="px-8 py-4 bg-[var(--accent)] text-white font-bold rounded-lg hover:bg-[var(--accent-secondary)] transition-all duration-200 flex items-center gap-2 text-sm shadow-lg hover:shadow-xl hover:scale-105"
             >
-              <TiltCard project={project} onOpen={() => setSelectedProject(project)} />
-            </motion.div>
-          ))}
-        </motion.div>
+              Load More Projects
+              <ArrowUpRight size={18} />
+            </button>
+          </motion.div>
+        )}
       </div>
 
       <ProjectModal
@@ -377,6 +430,7 @@ const Projects = () => {
         onClose={() => setSelectedProject(null)}
       />
     </section>
+    </>
   );
 };
 

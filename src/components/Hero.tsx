@@ -2,6 +2,7 @@
 import React from 'react';
 import { ArrowRight, Github, Mail } from 'lucide-react';
 import ThreeBackground from './ThreeBackground';
+import TileWall from './TileWall';
 
 const TICKER_ITEMS = [
   "React", "Next.js", "Node.js", "TypeScript", "MongoDB",
@@ -15,7 +16,8 @@ const Hero = () => {
   return (
     <section className="relative min-h-[70vh] flex flex-col pt-36 md:pt-40 pb-0 overflow-hidden">
 
-      {/* ── Three.js animated background ── */}
+      {/* ── Project screenshots drifting behind, with the reactive wave grid on top ── */}
+      <TileWall />
       <ThreeBackground />
 
       {/* ── Ghost echo titles ── */}
