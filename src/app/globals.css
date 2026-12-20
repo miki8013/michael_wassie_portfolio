@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --font-main: var(--font-bungee), cursive;
-  --font-tech: var(--font-jakarta), sans-serif;
+  --font-main: var(--font-serif), serif;
+  --font-tech: var(--font-mono), monospace;
   --font-body: var(--font-jakarta), sans-serif;
 
   --background: #ffffff;
@@ -402,4 +402,14 @@ section::before {
 .fade-up-item.visible {
   opacity: 1;
   transform: none;
+}
+
+
+/* Sections land below the fixed navigation bar */
+section[id] { scroll-margin-top: 90px; }
+
+/* Hero tile wall: one full loop of tiles moves left, rows alternate direction */
+@keyframes tile-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }

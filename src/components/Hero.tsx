@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import { ArrowRight, Github, Mail } from 'lucide-react';
-import ThreeBackground from './ThreeBackground';
+import TileWall from './TileWall';
 
 const TICKER_ITEMS = [
   "React", "Next.js", "Node.js", "TypeScript", "MongoDB",
@@ -16,7 +16,7 @@ const Hero = () => {
     <section className="relative min-h-[70vh] flex flex-col pt-36 md:pt-40 pb-0 overflow-hidden">
 
       {/* ── Three.js animated background ── */}
-      <ThreeBackground />
+      <TileWall />
 
       {/* ── Ghost echo titles ── */}
       <span
