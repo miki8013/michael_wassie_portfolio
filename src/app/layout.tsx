@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import ThemeToggle from "@/components/ThemeToggle";
-import { Bungee, Plus_Jakarta_Sans, Unbounded, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Bungee, Plus_Jakarta_Sans, Unbounded } from "next/font/google";
 
 import { Analytics } from "@vercel/analytics/next";
 import ChromaticAberration from "@/components/ChromaticAberration";
@@ -12,20 +12,6 @@ const bungee = Bungee({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-bungee",
-  display: "swap",
-});
-
-const serif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -161,7 +147,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${bungee.variable} ${jakarta.variable} ${unbounded.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bungee.variable} ${jakarta.variable} ${unbounded.variable}`}>
       <head>
         {/* Blocking script – runs before first paint to avoid flash of wrong theme */}
         <script
