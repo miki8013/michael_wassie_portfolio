@@ -188,25 +188,6 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
     onClick();
   };
 
-  const actions = (
-    <div className="flex flex-wrap items-center gap-4 pt-2">
-      <span className="tech-text inline-flex items-center gap-2 text-xs text-[var(--accent)] transition-all duration-300 group-hover:gap-3">
-        View case study <ArrowUpRight size={14} />
-      </span>
-      {project.link && (
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          className="tech-text text-xs text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
-        >
-          Visit live ↗
-        </a>
-      )}
-    </div>
-  );
-
   return (
     <div 
       ref={cardRef}
@@ -239,7 +220,6 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
             <p className="tech-text text-xs text-[var(--text-secondary)]">ROLE: {meta.role}</p>
           </div>
           <div className="w-10 h-0.5 bg-[var(--accent)]" />
-          {actions}
         </div>
       </div>
 
@@ -290,7 +270,6 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
           </div>
 
           <div className="w-12 h-0.5 bg-[var(--accent)]" />
-          {actions}
         </motion.div>
       </div>
     </div>

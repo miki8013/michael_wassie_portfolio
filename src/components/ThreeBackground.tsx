@@ -85,6 +85,29 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
 
     scene.add(new THREE.LineSegments(geo, mat));
 
+    // ── Theme-aware line color ──────────────────────────────────────────────
+    // Dark mode: white lines, low opacity, read as a glowing overlay.
+    // Light mode: the page foreground color instead, at lower opacity still,
+    // so the grid stays a subtle wash rather than a wall of white on a pale
+    // background.
+    const applyThemeColor = () => {
+      const isLight = document.documentElement.classList.contains("light");
+      if (isLight) {
+        const fg = getComputedStyle(document.documentElement)
+          .getPropertyValue("--foreground")
+          .trim() || "#0f172a";
+        mat.color.set(fg);
+        mat.opacity = 0.16;
+      } else {
+        mat.color.set(0xffffff);
+        mat.opacity = 0.22;
+      }
+    };
+    applyThemeColor();
+
+    const themeObserver = new MutationObserver(applyThemeColor);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
     // ── Mouse/touch in world space (unproject NDC at z=0) ──────────────────
     // Initialize at center to show initial ripple on desktop
     const mouse = new THREE.Vector2(0, 0);
@@ -190,6 +213,7 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("resize",    onResize);
+      themeObserver.disconnect();
       renderer.dispose();
       geo.dispose();
       mat.dispose();

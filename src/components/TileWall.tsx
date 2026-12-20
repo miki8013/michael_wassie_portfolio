@@ -39,7 +39,14 @@ const TileWall = () => (
           {[...row.items, ...row.items].map((src, i) => (
             <div key={i} className="relative h-56 w-80 shrink-0 overflow-hidden rounded-md border border-white/10 bg-[#121212]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover opacity-100" />
+              <img
+                src={src}
+                alt=""
+                loading="eager"
+                decoding="sync"
+                fetchPriority={i < row.items.length ? "high" : "auto"}
+                className="h-full w-full object-cover opacity-100"
+              />
             </div>
           ))}
         </div>
