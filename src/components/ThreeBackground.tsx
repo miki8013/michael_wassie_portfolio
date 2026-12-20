@@ -78,9 +78,9 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     geo.setIndex(idx);
 
     const mat = new THREE.LineBasicMaterial({
-      color: 0x10b981,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.22,
     });
 
     scene.add(new THREE.LineSegments(geo, mat));

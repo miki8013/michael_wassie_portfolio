@@ -39,14 +39,14 @@ const TileWall = () => (
           {[...row.items, ...row.items].map((src, i) => (
             <div key={i} className="relative h-56 w-80 shrink-0 overflow-hidden rounded-md border border-white/10 bg-[#121212]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover opacity-70" />
+              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover opacity-100" />
             </div>
           ))}
         </div>
       ))}
     </div>
-    {/* Fade the wall into the background so the text stays readable */}
-    <div className="absolute inset-0 bg-gradient-to-b from-[var(--background)] via-[var(--background)]/40 to-[var(--background)]" />
+    {/* Fade the wall into the background only at the very top/bottom, so the text stays readable */}
+    <div className="absolute inset-0 bg-gradient-to-b from-[var(--background)] via-transparent to-[var(--background)]" />
   </div>
 );
 
