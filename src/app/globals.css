@@ -9,8 +9,8 @@
   --foreground: #0f172a;
   --card-bg: #f8fafc;
   --border-color: rgba(226, 232, 240, 0.9);
-  --accent: #10b981;
-  --accent-secondary: #059669;
+  --accent: #ff4d2e;
+  --accent-secondary: #e03a1c;
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
@@ -23,8 +23,8 @@
   --foreground: #0f172a;
   --card-bg: #ffffff;
   --border-color: rgba(16, 185, 129, 0.25);
-  --accent: #10b981;
-  --accent-secondary: #059669;
+  --accent: #ff4d2e;
+  --accent-secondary: #e03a1c;
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #94a3b8;
@@ -32,12 +32,12 @@
 }
 
 .dark {
-  --background: #080c10;
+  --background: #0a0a0a;
   --foreground: #ffffff;
-  --card-bg: #0f1419;
+  --card-bg: #121212;
   --border-color: rgba(255, 255, 255, 0.08);
-  --accent: #10b981;
-  --accent-secondary: #059669;
+  --accent: #ff4d2e;
+  --accent-secondary: #e03a1c;
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #64748b;
@@ -68,7 +68,7 @@ body {
   font-family: var(--font-body);
   overflow-x: hidden;
   transition: color 0.25s ease;
-  background-color: #080c10;
+  background-color: #0a0a0a;
   position: relative;
 }
 
