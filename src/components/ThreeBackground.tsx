@@ -91,45 +91,15 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
 
     scene.add(new THREE.LineSegments(geo, mat));
 
-    // ── A real bright "shine" at the cursor, not just a color tint ─────────
-    // A soft radial-gradient sprite, additively blended so it reads as a
-    // glowing light spot hovering over the grid, like a lens flare.
-    const glowCanvas = document.createElement("canvas");
-    glowCanvas.width = glowCanvas.height = 128;
-    const gctx = glowCanvas.getContext("2d")!;
-    const grad = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-    grad.addColorStop(0,   "rgba(255,255,255,1)");
-    grad.addColorStop(0.25, "rgba(255,255,255,0.9)");
-    grad.addColorStop(0.6, "rgba(255,255,255,0.25)");
-    grad.addColorStop(1,   "rgba(255,255,255,0)");
-    gctx.fillStyle = grad;
-    gctx.fillRect(0, 0, 128, 128);
-    const glowTexture = new THREE.CanvasTexture(glowCanvas);
-
-    const accentHex = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ff4d2e";
-    const glowSprite = new THREE.Sprite(
-      new THREE.SpriteMaterial({
-        map: glowTexture,
-        color: new THREE.Color(accentHex),
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        opacity: 0,
-      })
-    );
-    glowSprite.position.z = 0.4;
-    scene.add(glowSprite);
-
-    // ── Theme-aware base + glow colors ──────────────────────────────────────
+    // ── Theme-aware base color ───────────────────────────────────────────────
     // Dark mode: white lines, low opacity, read as a glowing overlay.
     // Light mode: the page foreground color instead, at lower opacity still,
     // so the grid stays a subtle wash rather than a wall of white on a pale
-    // background. The glow color is the site accent, which is identical in
-    // both themes, so the interaction highlight looks the same either way.
+    // background.
     let baseR = 1, baseG = 1, baseB = 1;
-    const glowColor = new THREE.Color(
-      getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ff4d2e"
-    );
+    // Reused scratch object for the per-vertex rainbow hue — avoids
+    // allocating a THREE.Color for every one of ~3000 points every frame.
+    const hueColor = new THREE.Color();
 
     const applyThemeColor = () => {
       const isLight = document.documentElement.classList.contains("light");
@@ -246,31 +216,23 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
         arr[i * 3 + 1] = y;
         arr[i * 3 + 2] = ambient + ripple; // ONLY z moves
 
-        // Glow: brighten toward the accent color the closer a point sits to
-        // the interaction point. Stays strongly lit through the whole
-        // envelope instead of flickering with the ripple's sign, with just a
-        // light shimmer layered on top.
+        // Swoosh: each point near the cursor gets its own hue, driven by its
+        // angle around the cursor plus time, so the color sweeps smoothly
+        // around the interaction point like a rotating rainbow instead of a
+        // single flat tint — individual line segments light up in different
+        // colors rather than one blob.
+        const angle   = Math.atan2(dy, dx);           // -PI..PI, per point
+        const hue     = (angle / (Math.PI * 2) + 0.5 + t * 0.07) % 1;
+        hueColor.setHSL(hue < 0 ? hue + 1 : hue, 0.85, 0.62);
+
         const glowT = Math.min(1, envelope * 1.6) * (0.8 + 0.2 * oscillation);
-        col[i * 3]     = baseR + (glowColor.r - baseR) * glowT;
-        col[i * 3 + 1] = baseG + (glowColor.g - baseG) * glowT;
-        col[i * 3 + 2] = baseB + (glowColor.b - baseB) * glowT;
+        col[i * 3]     = baseR + (hueColor.r - baseR) * glowT;
+        col[i * 3 + 1] = baseG + (hueColor.g - baseG) * glowT;
+        col[i * 3 + 2] = baseB + (hueColor.b - baseB) * glowT;
       }
 
       geo.attributes.position.needsUpdate = true;
       geo.attributes.color.needsUpdate = true;
-
-      // The bright halo sprite sits right at the cursor/touch point, growing
-      // and fading in once there's been real interaction.
-      const spriteShow = isMobile ? hasInteracted : true;
-      if (spriteShow) {
-        glowSprite.position.x = mouse.x;
-        glowSprite.position.y = mouse.y;
-        const pulse = 0.85 + 0.15 * Math.sin(t * 6);
-        glowSprite.scale.setScalar(R * 1.8 * pulse);
-        (glowSprite.material as THREE.SpriteMaterial).opacity = 0.55 * pulse;
-      } else {
-        (glowSprite.material as THREE.SpriteMaterial).opacity = 0;
-      }
 
       renderer.render(scene, camera);
     };
@@ -287,8 +249,6 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
       renderer.dispose();
       geo.dispose();
       mat.dispose();
-      glowTexture.dispose();
-      (glowSprite.material as THREE.SpriteMaterial).dispose();
     };
   }, []);
 
