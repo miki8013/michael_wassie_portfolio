@@ -172,6 +172,9 @@ section::before {
   font-family: var(--font-main);
   line-height: 1;
   text-transform: uppercase;
+  /* Bungee only ships one weight — thicken the strokes so headings read as
+     bold instead of thin, scales with font-size via em unit. */
+  -webkit-text-stroke: 0.035em currentColor;
 }
 
 .title-tag {

@@ -91,6 +91,35 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
 
     scene.add(new THREE.LineSegments(geo, mat));
 
+    // ── A real bright "shine" at the cursor, not just a color tint ─────────
+    // A soft radial-gradient sprite, additively blended so it reads as a
+    // glowing light spot hovering over the grid, like a lens flare.
+    const glowCanvas = document.createElement("canvas");
+    glowCanvas.width = glowCanvas.height = 128;
+    const gctx = glowCanvas.getContext("2d")!;
+    const grad = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0,   "rgba(255,255,255,1)");
+    grad.addColorStop(0.25, "rgba(255,255,255,0.9)");
+    grad.addColorStop(0.6, "rgba(255,255,255,0.25)");
+    grad.addColorStop(1,   "rgba(255,255,255,0)");
+    gctx.fillStyle = grad;
+    gctx.fillRect(0, 0, 128, 128);
+    const glowTexture = new THREE.CanvasTexture(glowCanvas);
+
+    const accentHex = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ff4d2e";
+    const glowSprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: glowTexture,
+        color: new THREE.Color(accentHex),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0,
+      })
+    );
+    glowSprite.position.z = 0.4;
+    scene.add(glowSprite);
+
     // ── Theme-aware base + glow colors ──────────────────────────────────────
     // Dark mode: white lines, low opacity, read as a glowing overlay.
     // Light mode: the page foreground color instead, at lower opacity still,
@@ -128,8 +157,14 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
     const updateMousePosition = (clientX: number, clientY: number) => {
-      const nx =  (clientX / W) * 2 - 1;
-      const ny = -(clientY / H) * 2 + 1;
+      // Map against the canvas's own bounding box, not raw viewport
+      // coordinates — otherwise the ripple drifts away from the real cursor
+      // position as soon as the page scrolls.
+      const rect = canvas.getBoundingClientRect();
+      const localX = clientX - rect.left;
+      const localY = clientY - rect.top;
+      const nx =  (localX / rect.width) * 2 - 1;
+      const ny = -(localY / rect.height) * 2 + 1;
       mouse.set(nx * getHalfW(), ny * HALF_H);
       hasInteracted = true;
     };
@@ -169,6 +204,7 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     let raf: number;
     let t = 0;
     let frameCount = 0;
+    const R = 3.6; // world-unit ripple radius — wide enough to be unmissable
 
     const animate = () => {
       raf = requestAnimationFrame(animate);
@@ -201,7 +237,6 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
         const dx   = x - mouse.x;
         const dy   = y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        const R    = 3.0; // world-unit radius
         const shouldShowRipple = isMobile ? hasInteracted : true;
         const envelope = shouldShowRipple ? Math.exp((-dist * dist) / (R * R * 0.5)) : 0;
         const oscillation = Math.cos(dist * 2.8 - t * 6);
@@ -212,8 +247,10 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
         arr[i * 3 + 2] = ambient + ripple; // ONLY z moves
 
         // Glow: brighten toward the accent color the closer a point sits to
-        // the interaction point, pulsing a little with the ripple itself.
-        const glowT = Math.min(1, envelope * (0.5 + Math.abs(oscillation) * 0.5));
+        // the interaction point. Stays strongly lit through the whole
+        // envelope instead of flickering with the ripple's sign, with just a
+        // light shimmer layered on top.
+        const glowT = Math.min(1, envelope * 1.6) * (0.8 + 0.2 * oscillation);
         col[i * 3]     = baseR + (glowColor.r - baseR) * glowT;
         col[i * 3 + 1] = baseG + (glowColor.g - baseG) * glowT;
         col[i * 3 + 2] = baseB + (glowColor.b - baseB) * glowT;
@@ -221,6 +258,20 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
 
       geo.attributes.position.needsUpdate = true;
       geo.attributes.color.needsUpdate = true;
+
+      // The bright halo sprite sits right at the cursor/touch point, growing
+      // and fading in once there's been real interaction.
+      const spriteShow = isMobile ? hasInteracted : true;
+      if (spriteShow) {
+        glowSprite.position.x = mouse.x;
+        glowSprite.position.y = mouse.y;
+        const pulse = 0.85 + 0.15 * Math.sin(t * 6);
+        glowSprite.scale.setScalar(R * 1.8 * pulse);
+        (glowSprite.material as THREE.SpriteMaterial).opacity = 0.55 * pulse;
+      } else {
+        (glowSprite.material as THREE.SpriteMaterial).opacity = 0;
+      }
+
       renderer.render(scene, camera);
     };
 
@@ -236,6 +287,8 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
       renderer.dispose();
       geo.dispose();
       mat.dispose();
+      glowTexture.dispose();
+      (glowSprite.material as THREE.SpriteMaterial).dispose();
     };
   }, []);
 
