@@ -126,6 +126,12 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     let hasInteracted = false;
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
+    // One shared hue for the whole glow at any instant — it only advances
+    // when the cursor actually moves, so color changes with movement instead
+    // of showing every hue at once around the cursor.
+    let hue = 0.05; // start near the accent orange
+    const HUE_PER_WORLD_UNIT = 0.05; // how fast the color shifts per unit moved
+
     const updateMousePosition = (clientX: number, clientY: number) => {
       // Map against the canvas's own bounding box, not raw viewport
       // coordinates — otherwise the ripple drifts away from the real cursor
@@ -135,7 +141,15 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
       const localY = clientY - rect.top;
       const nx =  (localX / rect.width) * 2 - 1;
       const ny = -(localY / rect.height) * 2 + 1;
-      mouse.set(nx * getHalfW(), ny * HALF_H);
+      const newX = nx * getHalfW();
+      const newY = ny * HALF_H;
+
+      if (hasInteracted) {
+        const moved = Math.hypot(newX - mouse.x, newY - mouse.y);
+        hue = (hue + moved * HUE_PER_WORLD_UNIT) % 1;
+      }
+
+      mouse.set(newX, newY);
       hasInteracted = true;
     };
 
@@ -189,6 +203,11 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
       const arr = geo.attributes.position.array as Float32Array;
       const col = geo.attributes.color.array as Float32Array;
 
+      // One shared color for this frame's glow — it only shifts as the
+      // cursor moves (see updateMousePosition), so the whole glow is a
+      // single color at any instant instead of a rainbow spread around it.
+      hueColor.setHSL(hue, 0.85, 0.62);
+
       for (let i = 0; i < totalPts; i++) {
         const x = baseX[i];
         const y = baseY[i];
@@ -215,15 +234,6 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
         arr[i * 3]     = x;
         arr[i * 3 + 1] = y;
         arr[i * 3 + 2] = ambient + ripple; // ONLY z moves
-
-        // Swoosh: each point near the cursor gets its own hue, driven by its
-        // angle around the cursor plus time, so the color sweeps smoothly
-        // around the interaction point like a rotating rainbow instead of a
-        // single flat tint — individual line segments light up in different
-        // colors rather than one blob.
-        const angle   = Math.atan2(dy, dx);           // -PI..PI, per point
-        const hue     = (angle / (Math.PI * 2) + 0.5 + t * 0.07) % 1;
-        hueColor.setHSL(hue < 0 ? hue + 1 : hue, 0.85, 0.62);
 
         const glowT = Math.min(1, envelope * 1.6) * (0.8 + 0.2 * oscillation);
         col[i * 3]     = baseR + (hueColor.r - baseR) * glowT;
