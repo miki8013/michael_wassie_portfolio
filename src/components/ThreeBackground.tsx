@@ -77,29 +77,42 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     }
     geo.setIndex(idx);
 
+    // Per-vertex color lets lines near the cursor/touch point brighten toward
+    // the accent color while the rest stay the dim theme color — a real glow
+    // tied to interaction, not just a flat line tint.
+    const colorArr = new Float32Array(totalPts * 3);
+    geo.setAttribute("color", new THREE.BufferAttribute(colorArr, 3));
+
     const mat = new THREE.LineBasicMaterial({
-      color: 0xffffff,
+      vertexColors: true,
       transparent: true,
       opacity: 0.22,
     });
 
     scene.add(new THREE.LineSegments(geo, mat));
 
-    // ── Theme-aware line color ──────────────────────────────────────────────
+    // ── Theme-aware base + glow colors ──────────────────────────────────────
     // Dark mode: white lines, low opacity, read as a glowing overlay.
     // Light mode: the page foreground color instead, at lower opacity still,
     // so the grid stays a subtle wash rather than a wall of white on a pale
-    // background.
+    // background. The glow color is the site accent, which is identical in
+    // both themes, so the interaction highlight looks the same either way.
+    let baseR = 1, baseG = 1, baseB = 1;
+    const glowColor = new THREE.Color(
+      getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ff4d2e"
+    );
+
     const applyThemeColor = () => {
       const isLight = document.documentElement.classList.contains("light");
       if (isLight) {
         const fg = getComputedStyle(document.documentElement)
           .getPropertyValue("--foreground")
           .trim() || "#0f172a";
-        mat.color.set(fg);
+        const c = new THREE.Color(fg);
+        baseR = c.r; baseG = c.g; baseB = c.b;
         mat.opacity = 0.16;
       } else {
-        mat.color.set(0xffffff);
+        baseR = 1; baseG = 1; baseB = 1;
         mat.opacity = 0.22;
       }
     };
@@ -168,6 +181,7 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
       }
 
       const arr = geo.attributes.position.array as Float32Array;
+      const col = geo.attributes.color.array as Float32Array;
 
       for (let i = 0; i < totalPts; i++) {
         const x = baseX[i];
@@ -189,19 +203,24 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
         const dist = Math.sqrt(dx * dx + dy * dy);
         const R    = 3.0; // world-unit radius
         const shouldShowRipple = isMobile ? hasInteracted : true;
-        const ripple =
-          shouldShowRipple && dist < R * 2
-            ? 0.9 *
-              Math.exp((-dist * dist) / (R * R * 0.5)) *
-              Math.cos(dist * 2.8 - t * 6)
-            : 0;
+        const envelope = shouldShowRipple ? Math.exp((-dist * dist) / (R * R * 0.5)) : 0;
+        const oscillation = Math.cos(dist * 2.8 - t * 6);
+        const ripple = envelope * 0.9 * oscillation;
 
         arr[i * 3]     = x;
         arr[i * 3 + 1] = y;
         arr[i * 3 + 2] = ambient + ripple; // ONLY z moves
+
+        // Glow: brighten toward the accent color the closer a point sits to
+        // the interaction point, pulsing a little with the ripple itself.
+        const glowT = Math.min(1, envelope * (0.5 + Math.abs(oscillation) * 0.5));
+        col[i * 3]     = baseR + (glowColor.r - baseR) * glowT;
+        col[i * 3 + 1] = baseG + (glowColor.g - baseG) * glowT;
+        col[i * 3 + 2] = baseB + (glowColor.b - baseB) * glowT;
       }
 
       geo.attributes.position.needsUpdate = true;
+      geo.attributes.color.needsUpdate = true;
       renderer.render(scene, camera);
     };
 
