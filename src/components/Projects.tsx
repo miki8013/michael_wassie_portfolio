@@ -117,6 +117,28 @@ const featuredProjects = [
     link: "https://t.me/weatherunowbot",
     telegramBot: true,
   },
+  {
+    title: "CraftCV",
+    description: "Free resume and cover letter builder with a live, real-time preview. Pick a template, import an existing resume (PDF, Word, image, or pasted text), and customize layout and style before exporting a print-ready PDF — no watermarks, no account required.",
+    problem: "Most resume builders either lock templates behind a paywall, stamp a watermark on the free export, or make it tedious to bring in a resume you already have.",
+    solution: "CraftCV gives everyone a full toolkit for free: a real-time resume studio with instant preview, a cover letter maker that auto-syncs with your resume details, and an OCR-powered importer that reads existing PDFs, Word docs, images, or pasted text straight into the builder.",
+    features: [
+      "Real-Time Resume Studio: Live preview updates instantly as you edit content and design.",
+      "Multiple Templates: Atlantic, Minimalist, Executive, and Stockholm layouts, each fully customizable.",
+      "Cover Letter Maker: Auto-syncs with your resume so both documents stay consistent.",
+      "Instant Document Importer: OCR-based import from PDF, Word, image, or pasted text.",
+      "AI Writing Assist: Built-in AI help for sharper, more targeted wording.",
+      "Print-Ready PDF Export: Free forever, no watermarks, no credit card.",
+    ],
+    images: [
+      "/craftcv/craftcv_landing.png",
+      "/craftcv/craftcv_builder.png",
+      "/craftcv/craftcv_templates.png",
+      "/craftcv/craftcv_features.png",
+      "/craftcv/craftcv_howitworks.png",
+    ],
+    link: "https://flowcv-miki8013s-projects.vercel.app/",
+  },
 ];
 
 const additionalProjects = [
@@ -151,6 +173,7 @@ const projectMeta: Record<string, { stack: string; role: string }> = {
   "Zemen Events":      { stack: "REACT, NODE.JS, POSTGRESQL",     role: "FULL STACK DEVELOPMENT" },
   "Global Weather Bot":{ stack: "NODE.JS, TELEGRAM API",          role: "BOT DEVELOPMENT"        },
   "Quesa ChatBot":     { stack: "NODE.JS, TELEGRAM BOT API",      role: "BOT DEVELOPMENT"        },
+  "CraftCV":           { stack: "REACT, VITE, TAILWIND, AI",      role: "FULL STACK DEVELOPMENT" },
 };
 
 const ProjectCard = ({ project, index, onClick }: { project: any; index: number; onClick: () => void }) => {
