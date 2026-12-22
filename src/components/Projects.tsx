@@ -137,7 +137,7 @@ const featuredProjects = [
       "/craftcv/craftcv_features.png",
       "/craftcv/craftcv_howitworks.png",
     ],
-    link: "https://flowcv-miki8013s-projects.vercel.app/",
+    link: "https://flowcv-nu.vercel.app/",
   },
 ];
 
