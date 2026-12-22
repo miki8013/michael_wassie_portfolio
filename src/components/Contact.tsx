@@ -79,10 +79,10 @@ const Contact = () => {
                             Budget
                             <select value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className={input + " bg-[var(--card-bg)]"}>
                                 <option value="">Select a range</option>
-                                <option>Under $1,000</option>
-                                <option>$1,000 – $5,000</option>
-                                <option>$5,000 – $15,000</option>
-                                <option>$15,000+</option>
+                                <option>Under 50,000 ETB ($1,000)</option>
+                                <option>50,000 – 250,000 ETB ($1,000 – $5,000)</option>
+                                <option>250,000 – 750,000 ETB ($5,000 – $15,000)</option>
+                                <option>750,000+ ETB ($15,000+)</option>
                             </select>
                         </label>
                         <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--text-secondary)]">

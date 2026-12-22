@@ -77,41 +77,29 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     }
     geo.setIndex(idx);
 
-    // Per-vertex color lets lines near the cursor/touch point brighten toward
-    // the accent color while the rest stay the dim theme color — a real glow
-    // tied to interaction, not just a flat line tint.
-    const colorArr = new Float32Array(totalPts * 3);
-    geo.setAttribute("color", new THREE.BufferAttribute(colorArr, 3));
-
     const mat = new THREE.LineBasicMaterial({
-      vertexColors: true,
+      color: 0xffffff,
       transparent: true,
       opacity: 0.22,
     });
 
     scene.add(new THREE.LineSegments(geo, mat));
 
-    // ── Theme-aware base color ───────────────────────────────────────────────
+    // ── Theme-aware line color ──────────────────────────────────────────────
     // Dark mode: white lines, low opacity, read as a glowing overlay.
     // Light mode: the page foreground color instead, at lower opacity still,
     // so the grid stays a subtle wash rather than a wall of white on a pale
     // background.
-    let baseR = 1, baseG = 1, baseB = 1;
-    // Reused scratch object for the per-vertex rainbow hue — avoids
-    // allocating a THREE.Color for every one of ~3000 points every frame.
-    const hueColor = new THREE.Color();
-
     const applyThemeColor = () => {
       const isLight = document.documentElement.classList.contains("light");
       if (isLight) {
         const fg = getComputedStyle(document.documentElement)
           .getPropertyValue("--foreground")
           .trim() || "#0f172a";
-        const c = new THREE.Color(fg);
-        baseR = c.r; baseG = c.g; baseB = c.b;
+        mat.color.set(fg);
         mat.opacity = 0.16;
       } else {
-        baseR = 1; baseG = 1; baseB = 1;
+        mat.color.set(0xffffff);
         mat.opacity = 0.22;
       }
     };
@@ -126,30 +114,10 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     let hasInteracted = false;
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
-    // One shared hue for the whole glow at any instant — it only advances
-    // when the cursor actually moves, so color changes with movement instead
-    // of showing every hue at once around the cursor.
-    let hue = 0.05; // start near the accent orange
-    const HUE_PER_WORLD_UNIT = 0.05; // how fast the color shifts per unit moved
-
     const updateMousePosition = (clientX: number, clientY: number) => {
-      // Map against the canvas's own bounding box, not raw viewport
-      // coordinates — otherwise the ripple drifts away from the real cursor
-      // position as soon as the page scrolls.
-      const rect = canvas.getBoundingClientRect();
-      const localX = clientX - rect.left;
-      const localY = clientY - rect.top;
-      const nx =  (localX / rect.width) * 2 - 1;
-      const ny = -(localY / rect.height) * 2 + 1;
-      const newX = nx * getHalfW();
-      const newY = ny * HALF_H;
-
-      if (hasInteracted) {
-        const moved = Math.hypot(newX - mouse.x, newY - mouse.y);
-        hue = (hue + moved * HUE_PER_WORLD_UNIT) % 1;
-      }
-
-      mouse.set(newX, newY);
+      const nx =  (clientX / W) * 2 - 1;
+      const ny = -(clientY / H) * 2 + 1;
+      mouse.set(nx * getHalfW(), ny * HALF_H);
       hasInteracted = true;
     };
 
@@ -188,7 +156,6 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
     let raf: number;
     let t = 0;
     let frameCount = 0;
-    const R = 3.6; // world-unit ripple radius — wide enough to be unmissable
 
     const animate = () => {
       raf = requestAnimationFrame(animate);
@@ -201,12 +168,6 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
       }
 
       const arr = geo.attributes.position.array as Float32Array;
-      const col = geo.attributes.color.array as Float32Array;
-
-      // One shared color for this frame's glow — it only shifts as the
-      // cursor moves (see updateMousePosition), so the whole glow is a
-      // single color at any instant instead of a rainbow spread around it.
-      hueColor.setHSL(hue, 0.85, 0.62);
 
       for (let i = 0; i < totalPts; i++) {
         const x = baseX[i];
@@ -226,24 +187,21 @@ const ThreeBackground: React.FC<{ className?: string }> = ({ className }) => {
         const dx   = x - mouse.x;
         const dy   = y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
+        const R    = 3.0; // world-unit radius
         const shouldShowRipple = isMobile ? hasInteracted : true;
-        const envelope = shouldShowRipple ? Math.exp((-dist * dist) / (R * R * 0.5)) : 0;
-        const oscillation = Math.cos(dist * 2.8 - t * 6);
-        const ripple = envelope * 0.9 * oscillation;
+        const ripple =
+          shouldShowRipple && dist < R * 2
+            ? 0.9 *
+              Math.exp((-dist * dist) / (R * R * 0.5)) *
+              Math.cos(dist * 2.8 - t * 6)
+            : 0;
 
         arr[i * 3]     = x;
         arr[i * 3 + 1] = y;
         arr[i * 3 + 2] = ambient + ripple; // ONLY z moves
-
-        const glowT = Math.min(1, envelope * 1.6) * (0.8 + 0.2 * oscillation);
-        col[i * 3]     = baseR + (hueColor.r - baseR) * glowT;
-        col[i * 3 + 1] = baseG + (hueColor.g - baseG) * glowT;
-        col[i * 3 + 2] = baseB + (hueColor.b - baseB) * glowT;
       }
 
       geo.attributes.position.needsUpdate = true;
-      geo.attributes.color.needsUpdate = true;
-
       renderer.render(scene, camera);
     };
 
