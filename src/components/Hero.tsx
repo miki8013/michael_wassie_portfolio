@@ -2,6 +2,7 @@
 import React from 'react';
 import { ArrowRight, Github, Mail } from 'lucide-react';
 import ThreeBackground from './ThreeBackground';
+import TileWall from './TileWall';
 
 const TICKER_ITEMS = [
   "React", "Next.js", "Node.js", "TypeScript", "MongoDB",
@@ -15,7 +16,8 @@ const Hero = () => {
   return (
     <section className="relative min-h-[70vh] flex flex-col pt-36 md:pt-40 pb-0 overflow-hidden">
 
-      {/* ── Three.js animated background ── */}
+      {/* ── Project screenshots drifting behind, with the reactive wave grid on top ── */}
+      <TileWall />
       <ThreeBackground />
 
       {/* ── Ghost echo titles ── */}
@@ -49,7 +51,14 @@ const Hero = () => {
           </div>
 
           {/* Role */}
-          <div className="hero-sub pt-2">
+          <div className="hero-sub pt-2 flex items-center justify-center gap-3">
+            <img
+              src="/profile/michael.png"
+              alt="Michael Wassie"
+              width={40}
+              height={40}
+              className="w-10 h-10 rounded-full object-cover border border-[var(--border-color)]"
+            />
             <p className="tech-text text-base md:text-lg text-[var(--text-secondary)] tracking-[0.5em]">
               Full Stack Developer
             </p>

@@ -48,6 +48,11 @@ html {
   scroll-behavior: smooth;
 }
 
+@keyframes tile-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 /* ─── Orb glow animations ─── */
 @keyframes orb-1 {
   0%   { background-position: 75% 70%, 20% 30%; }
