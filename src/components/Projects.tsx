@@ -220,19 +220,11 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
       {/* Mobile layout: stacked card */}
       <div className="flex flex-col lg:hidden w-full cursor-pointer group px-4" onClick={handleClick}>
         {/* Image */}
-        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-none shadow-xl mb-5">
-          <div className="absolute top-0 left-0 right-0 h-7 bg-gray-800 flex items-center px-3 gap-2 z-10">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
-            <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-            <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
-            <div className="flex-1 mx-2 h-4 rounded bg-gray-700 flex items-center px-2">
-              <span className="text-gray-400 text-[8px] font-mono truncate">{project.link}</span>
-            </div>
-          </div>
+        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl mb-5">
           <img
             src={project.images?.[0] || '/placeholder.jpg'}
             alt={project.title}
-            className="w-full h-full object-cover pt-7"
+            className="w-full h-full object-cover rounded-2xl"
           />
         </div>
         {/* Text */}
@@ -248,31 +240,20 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
 
       {/* Desktop layout: side by side */}
       <div className="hidden lg:flex gap-10 items-start w-full cursor-pointer group" onClick={handleClick}>
-        {/* LEFT — Image (70%) with browser chrome */}
-        <motion.div 
-          className="relative w-[60%] aspect-[16/8] overflow-hidden rounded-none"
+        {/* LEFT — Image (70%) */}
+        <motion.div
+          className="relative w-[60%] aspect-[16/8] overflow-hidden rounded-2xl"
           initial={{ opacity: 0, x: -100 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          {/* Browser chrome */}
-          <div className="absolute top-0 left-0 right-0 h-8 bg-gray-800 flex items-center px-3 gap-2 z-10">
-            <span className="w-3 h-3 rounded-full bg-red-500" />
-            <span className="w-3 h-3 rounded-full bg-yellow-400" />
-            <span className="w-3 h-3 rounded-full bg-green-500" />
-            <div className="flex-1 mx-3 h-5 rounded bg-gray-700 flex items-center px-2">
-              <span className="text-gray-400 text-[9px] font-mono truncate">{project.link}</span>
-            </div>
-          </div>
-
           {/* Screenshot */}
           <img
             src={project.images?.[0] || '/placeholder.jpg'}
             alt={project.title}
-            className="w-[90%] h-full object-cover pt-8 mx-auto block"
+            className="w-full h-full object-cover rounded-2xl"
           />
-
         </motion.div>
 
         {/* RIGHT — Text content (30%) - NO CARD, direct on background */}
