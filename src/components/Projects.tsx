@@ -6,6 +6,28 @@ import ProjectModal from './ProjectModal';
 
 const featuredProjects = [
   {
+    title: "CraftCV",
+    description: "Free resume and cover letter builder with a live, real-time preview. Pick a template, import an existing resume (PDF, Word, image, or pasted text), and customize layout and style before exporting a print-ready PDF — no watermarks, no account required.",
+    problem: "Most resume builders either lock templates behind a paywall, stamp a watermark on the free export, or make it tedious to bring in a resume you already have.",
+    solution: "CraftCV gives everyone a full toolkit for free: a real-time resume studio with instant preview, a cover letter maker that auto-syncs with your resume details, and an OCR-powered importer that reads existing PDFs, Word docs, images, or pasted text straight into the builder.",
+    features: [
+      "Real-Time Resume Studio: Live preview updates instantly as you edit content and design.",
+      "Multiple Templates: Atlantic, Minimalist, Executive, and Stockholm layouts, each fully customizable.",
+      "Cover Letter Maker: Auto-syncs with your resume so both documents stay consistent.",
+      "Instant Document Importer: OCR-based import from PDF, Word, image, or pasted text.",
+      "AI Writing Assist: Built-in AI help for sharper, more targeted wording.",
+      "Print-Ready PDF Export: Free forever, no watermarks, no credit card.",
+    ],
+    images: [
+      "/craftcv/craftcv_landing.png",
+      "/craftcv/craftcv_builder.png",
+      "/craftcv/craftcv_templates.png",
+      "/craftcv/craftcv_features.png",
+      "/craftcv/craftcv_howitworks.png",
+    ],
+    link: "https://craftcv-miki8013s-projects.vercel.app/",
+  },
+  {
     title: "PharmaET",
     description: "Mobile application for ordering health, beauty, and wellness products in Ethiopia. Browse daily supplements, skincare, and essential medicines with detailed product guides including usage instructions, dosage recommendations, and safety warnings.",
     problem: "Accessing health essentials in Ethiopia often means long queues and visiting multiple stores — a real challenge for elderly individuals, busy professionals, or anyone managing ongoing health needs.",
@@ -145,6 +167,7 @@ const additionalProjects = [
 ];
 
 const projectMeta: Record<string, { stack: string; role: string }> = {
+  "CraftCV":           { stack: "REACT, VITE, TAILWIND, AI",      role: "FULL STACK DEVELOPMENT" },
   "PharmaET":          { stack: "FLUTTER, NODE.JS, REST API",     role: "BACKEND + MOBILE DEV"   },
   "QuickRunner":       { stack: "MERN STACK, WHATSAPP API",       role: "FULL STACK DEVELOPMENT" },
   "Fresh Fashion":     { stack: "NEXT.JS, MONGODB, WHATSAPP",     role: "FULL STACK DEVELOPMENT" },
