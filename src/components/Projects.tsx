@@ -179,28 +179,38 @@ const projectMeta: Record<string, { stack: string; role: string }> = {
 const ProjectCard = ({ project, index, onClick }: { project: any; index: number; onClick: () => void }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.85);
-  
+  const [rotateX, setRotateX] = useState(0);
+  const [opacity, setOpacity] = useState(0.7);
+
   useEffect(() => {
     const handleScroll = () => {
       if (!cardRef.current) return;
-      
+
       const rect = cardRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
       const cardCenter = rect.top + rect.height / 2;
       const viewportCenter = windowHeight / 2;
-      
-      // Distance from center of viewport
-      const distance = Math.abs(cardCenter - viewportCenter);
-      const maxDistance = windowHeight;
-      
-      // Scale from 0.75 (far) to 1 (centered)
-      const newScale = Math.max(0.75, 1 - (distance / maxDistance) * 0.25);
+
+      // Signed distance from center of viewport: negative above, positive below
+      const signedDistance = cardCenter - viewportCenter;
+      const maxDistance = windowHeight * 0.75;
+      const normalized = Math.max(-1, Math.min(1, signedDistance / maxDistance));
+      const absNormalized = Math.abs(normalized);
+
+      // Scale dips down hard the further a card rolls from center
+      const newScale = 1 - absNormalized * 0.42;
+      // Tilt the card like it's rolling over the top of a drum as it passes center
+      const newRotateX = normalized * -16;
+      const newOpacity = Math.max(0.35, 1 - absNormalized * 0.75);
+
       setScale(newScale);
+      setRotateX(newRotateX);
+      setOpacity(newOpacity);
     };
-    
+
     window.addEventListener('scroll', handleScroll);
     handleScroll(); // Initial check
-    
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -212,10 +222,14 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
   };
 
   return (
-    <div 
+    <div
       ref={cardRef}
-      className="w-full py-6 md:py-12 transition-transform duration-500 ease-out flex justify-center"
-      style={{ transform: `scale(${scale})`, transformOrigin: 'center center' }}
+      className="w-full py-6 md:py-12 transition-transform duration-300 ease-out flex justify-center"
+      style={{
+        transform: `perspective(1200px) scale(${scale}) rotateX(${rotateX}deg)`,
+        transformOrigin: 'center center',
+        opacity,
+      }}
     >
       {/* Mobile layout: stacked card */}
       <div className="flex flex-col lg:hidden w-full cursor-pointer group px-4" onClick={handleClick}>
