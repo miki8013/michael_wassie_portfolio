@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
+    const [active, setActive] = useState('');
 
     const closeMenuAndScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
         e.preventDefault();
@@ -21,9 +21,18 @@ const Navbar = () => {
         }, 300);
     };
 
+    // Highlight the link of the section currently on screen
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50);
+        const handleScroll = () => {
+            let current = '';
+            for (const id of ['#about', '#skills', '#services', '#projects', '#contact']) {
+                const el = document.querySelector(id);
+                if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
+            }
+            setActive(current);
+        };
         window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -35,69 +44,62 @@ const Navbar = () => {
         { name: 'Contact',  href: '#contact'  },
     ];
 
+    const pill = 'rounded-full bg-[var(--card-bg)] border border-[var(--border-color)]';
+
     return (
         <nav className="fixed top-4 w-full z-50 px-4 md:px-6">
             <div className="container mx-auto max-w-5xl">
-                {/* Bar */}
-                <div className={`relative flex justify-between items-center transition-all duration-300 rounded-xl z-[50] ${
-                    scrolled ? 'px-6 md:px-8 py-3' : 'px-6 md:px-8 py-4'
-                }`}
-                style={{
-                    background: 'color-mix(in srgb, var(--background) 45%, transparent)',
-                    backdropFilter: 'blur(24px) saturate(140%) brightness(0.95)',
-                    WebkitBackdropFilter: 'blur(24px) saturate(140%) brightness(0.95)',
-                    boxShadow: '0 4px 32px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.08)',
-                    border: '1px solid color-mix(in srgb, var(--foreground) 10%, transparent)',
-                }}>
-                    <motion.a
+                {/* Split bar: logo, centered links, resume */}
+                <div className="relative flex justify-between items-center z-[50]">
+                    <a
                         href="#"
                         onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="flex items-center gap-2 cursor-pointer"
+                        className={`${pill} h-12 px-4 flex items-center`}
                     >
-                        <img src="/micahelwassielogo.png" alt="MW Logo" className="h-10 w-10 object-contain" />
-                    </motion.a>
+                        <img src="/micahelwassielogo.png" alt="MW Logo" className="h-8 w-8 object-contain" />
+                    </a>
 
                     {/* Desktop links */}
-                    <div className="hidden md:flex gap-8 items-center">
-                        {navLinks.map((link, i) => (
-                            <motion.a
+                    <div className={`${pill} hidden md:flex items-center h-12 px-1.5 gap-1`}>
+                        {navLinks.map((link) => (
+                            <a
                                 key={link.name}
                                 href={link.href}
                                 onClick={(e) => closeMenuAndScroll(e, link.href)}
-                                initial={{ opacity: 0, y: -10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: i * 0.08 }}
-                                className="nav-link text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                                className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                                    active === link.href
+                                        ? 'text-[var(--background)]'
+                                        : 'text-[var(--text-secondary)] hover:text-[var(--accent)]'
+                                }`}
                             >
-                                {link.name}
-                            </motion.a>
+                                {active === link.href && (
+                                    <motion.span
+                                        layoutId="nav-active"
+                                        className="absolute inset-0 rounded-full bg-[var(--text-primary)]"
+                                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                    />
+                                )}
+                                <span className="relative">{link.name}</span>
+                            </a>
                         ))}
-                        <motion.a
-                            href="/michael_wassie_resume.pdf"
-                            target="_blank"
-                            whileHover={{ scale: 1.03 }}
-                            whileTap={{ scale: 0.97 }}
-                            className="px-5 py-2 text-[var(--accent)] font-bold rounded text-sm border border-[var(--accent)]/40 hover:border-[var(--accent)] transition-colors"
-                            style={{
-                                background: 'rgba(16, 185, 129, 0.08)',
-                                backdropFilter: 'blur(12px)',
-                                WebkitBackdropFilter: 'blur(12px)',
-                            }}
-                        >
-                            Resume
-                        </motion.a>
                     </div>
 
-                    {/* Mobile toggle */}
-                    <div className="md:hidden z-50">
+                    <div className="flex items-center gap-2">
+                        <a
+                            href="/michael_wassie_resume.pdf"
+                            target="_blank"
+                            className="h-12 px-6 flex items-center rounded-full bg-[var(--accent)] text-[#04342c] text-sm font-bold hover:bg-[var(--accent-secondary)] transition-colors"
+                        >
+                            Resume
+                        </a>
+
+                        {/* Mobile toggle */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="p-2 hover:bg-[var(--accent)]/10 rounded text-[var(--text-primary)] transition-colors"
+                            className={`${pill} md:hidden h-12 w-12 flex items-center justify-center text-[var(--text-primary)]`}
                             aria-label="Toggle menu"
                         >
-                            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
                         </button>
                     </div>
                 </div>
@@ -127,18 +129,6 @@ const Navbar = () => {
                                     {link.name}
                                 </a>
                             ))}
-                            <motion.a
-                                href="/michael_wassie_resume.pdf"
-                                target="_blank"
-                                whileTap={{ scale: 0.97 }}
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                className="mt-2 w-full py-4 flex items-center justify-center text-[var(--accent)] font-bold rounded border border-[var(--accent)]/40 hover:border-[var(--accent)] transition-colors"
-                                style={{
-                                    background: 'rgba(16, 185, 129, 0.08)',
-                                }}
-                            >
-                                Resume
-                            </motion.a>
                         </motion.div>
                     )}
                 </AnimatePresence>
