@@ -52,10 +52,7 @@ const SplashName = ({
         ref={overlayRef}
         aria-hidden
         className={`${className} absolute inset-0 select-none pointer-events-none opacity-0 transition-opacity duration-300 ease-out`}
-        style={{
-          color,
-          filter: `drop-shadow(0 0 18px ${color})`,
-        }}
+        style={{ color }}
       >
         {text}
       </h1>
