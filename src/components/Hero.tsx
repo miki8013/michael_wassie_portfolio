@@ -1,7 +1,6 @@
 "use client";
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowRight, Github, Mail } from 'lucide-react';
-import ThreeBackground from './ThreeBackground';
 import TileWall from './TileWall';
 
 const TICKER_ITEMS = [
@@ -10,15 +9,70 @@ const TICKER_ITEMS = [
   "Flutter", "Express", "Redis", "Framer Motion", "Vercel",
 ];
 
+// Name text that reveals a colorful splash around the pointer/finger wherever it touches,
+// leaving the rest of the letters in the normal theme color.
+const SplashName = ({
+  text,
+  className,
+  gradient,
+}: {
+  text: string;
+  className: string;
+  gradient: string;
+}) => {
+  const overlayRef = useRef<HTMLHeadingElement>(null);
+
+  const reveal = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = overlayRef.current;
+    if (!el) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const mask = `radial-gradient(130px circle at ${x}px ${y}px, black 0%, black 35%, transparent 75%)`;
+    el.style.setProperty('-webkit-mask-image', mask);
+    el.style.setProperty('mask-image', mask);
+    el.style.opacity = '1';
+  };
+
+  const hide = () => {
+    if (overlayRef.current) overlayRef.current.style.opacity = '0';
+  };
+
+  return (
+    <div
+      className="relative"
+      onPointerMove={reveal}
+      onPointerDown={reveal}
+      onPointerLeave={hide}
+      onPointerUp={hide}
+      onPointerCancel={hide}
+    >
+      <h1 className={className}>{text}</h1>
+      <h1
+        ref={overlayRef}
+        aria-hidden
+        className={`${className} absolute inset-0 select-none pointer-events-none opacity-0 transition-opacity duration-300 ease-out`}
+        style={{
+          background: gradient,
+          WebkitBackgroundClip: 'text',
+          backgroundClip: 'text',
+          color: 'transparent',
+        }}
+      >
+        {text}
+      </h1>
+    </div>
+  );
+};
+
 const Hero = () => {
   const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS];
 
   return (
     <section className="relative min-h-[70vh] flex flex-col pt-36 md:pt-40 pb-0 overflow-hidden">
 
-      {/* ── Project screenshots drifting behind, with the reactive wave grid on top ── */}
+      {/* ── Project screenshots drifting behind ── */}
       <TileWall />
-      <ThreeBackground />
 
       {/* ── Ghost echo titles ── */}
       <span
@@ -39,14 +93,18 @@ const Hero = () => {
           {/* Name block */}
           <div className="w-full relative flex flex-col gap-0">
             <div className="self-start -translate-x-2 sm:-translate-x-4 md:-translate-x-20 lg:-translate-x-28">
-              <h1 className="hero-name-left main-title text-6xl sm:text-8xl md:text-9xl lg:text-[11rem] leading-[0.85] text-[var(--text-primary)]">
-                Michael
-              </h1>
+              <SplashName
+                text="Michael"
+                className="hero-name-left main-title text-6xl sm:text-8xl md:text-9xl lg:text-[11rem] leading-[0.85] text-[var(--text-primary)]"
+                gradient="conic-gradient(from 180deg, #ff5f6d, #ffc371, #6bcb77, #2d9cdb, #a66cff, #ff5f6d)"
+              />
             </div>
             <div className="self-end translate-x-2 sm:translate-x-4 md:translate-x-20 lg:translate-x-28">
-              <h1 className="hero-name-right main-title text-6xl sm:text-8xl md:text-9xl lg:text-[11rem] leading-[0.85] text-[var(--accent)]">
-                Wassie
-              </h1>
+              <SplashName
+                text="Wassie"
+                className="hero-name-right main-title text-6xl sm:text-8xl md:text-9xl lg:text-[11rem] leading-[0.85] text-[var(--accent)]"
+                gradient="conic-gradient(from 0deg, #2d9cdb, #a66cff, #ff5f6d, #ffc371, #6bcb77, #2d9cdb)"
+              />
             </div>
           </div>
 
