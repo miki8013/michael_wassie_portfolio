@@ -112,7 +112,7 @@ const Hero = () => {
               height={40}
               className="w-10 h-10 rounded-full object-cover border border-[var(--border-color)]"
             />
-            <p className="text-halo tech-text text-base md:text-lg text-[var(--text-secondary)] tracking-[0.5em]">
+            <p className="text-halo tech-text text-base md:text-lg text-[var(--accent)] tracking-[0.5em]">
               Full Stack Developer
             </p>
           </div>
