@@ -16,6 +16,7 @@
   --text-secondary: #475569;
   --text-muted: #94a3b8;
   --footer-bg: #f8fafc;
+  --text-halo: rgba(255, 255, 255, 0.9);
 }
 
 .light {
@@ -29,6 +30,7 @@
   --text-secondary: #475569;
   --text-muted: #94a3b8;
   --footer-bg: #f0fdf4;
+  --text-halo: rgba(255, 255, 255, 0.9);
 }
 
 .dark {
@@ -42,6 +44,7 @@
   --text-secondary: #cbd5e1;
   --text-muted: #64748b;
   --footer-bg: #060a0d;
+  --text-halo: rgba(0, 0, 0, 0.85);
 }
 
 html {
@@ -51,6 +54,16 @@ html {
 @keyframes tile-drift {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+/* Soft outline in the opposite of the text color, so text stays legible over
+   whatever color happens to be drifting behind it — no background panel needed. */
+.text-halo {
+  text-shadow:
+    0 0 2px var(--text-halo),
+    0 0 6px var(--text-halo),
+    0 0 14px var(--text-halo),
+    0 1px 1px var(--text-halo);
 }
 
 /* ─── Orb glow animations ─── */
