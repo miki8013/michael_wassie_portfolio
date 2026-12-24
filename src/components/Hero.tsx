@@ -112,13 +112,13 @@ const Hero = () => {
               height={40}
               className="w-10 h-10 rounded-full object-cover border border-[var(--border-color)]"
             />
-            <p className="text-halo tech-text text-base md:text-lg text-[var(--accent)] tracking-[0.5em]">
+            <p className="tech-text text-base md:text-lg text-[var(--accent)] tracking-[0.5em]">
               Full Stack Developer
             </p>
           </div>
 
           {/* Bio */}
-          <p className="text-halo hero-body text-base md:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed font-medium">
+          <p className="hero-body text-base md:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed font-medium">
             Computer Science graduate who enjoys building software. I've worked on e-commerce platforms, a Flutter pharmacy app, event systems, and WhatsApp integrated ordering solutions — with many more on the way.
           </p>
 
