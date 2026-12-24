@@ -9,16 +9,16 @@ const TICKER_ITEMS = [
   "Flutter", "Express", "Redis", "Framer Motion", "Vercel",
 ];
 
-// Name text that reveals a colorful splash around the pointer/finger wherever it touches,
-// leaving the rest of the letters in the normal theme color.
+// Name text that shines in the accent color right where the pointer/finger comes close or
+// touches it, leaving the rest of the letters in the normal theme color.
 const SplashName = ({
   text,
   className,
-  gradient,
+  color,
 }: {
   text: string;
   className: string;
-  gradient: string;
+  color: string;
 }) => {
   const overlayRef = useRef<HTMLHeadingElement>(null);
 
@@ -53,10 +53,8 @@ const SplashName = ({
         aria-hidden
         className={`${className} absolute inset-0 select-none pointer-events-none opacity-0 transition-opacity duration-300 ease-out`}
         style={{
-          background: gradient,
-          WebkitBackgroundClip: 'text',
-          backgroundClip: 'text',
-          color: 'transparent',
+          color,
+          filter: `drop-shadow(0 0 18px ${color})`,
         }}
       >
         {text}
@@ -96,14 +94,14 @@ const Hero = () => {
               <SplashName
                 text="Michael"
                 className="hero-name-left main-title text-6xl sm:text-8xl md:text-9xl lg:text-[11rem] leading-[0.85] text-[var(--text-primary)]"
-                gradient="conic-gradient(from 180deg, #ff5f6d, #ffc371, #6bcb77, #2d9cdb, #a66cff, #ff5f6d)"
+                color="var(--accent)"
               />
             </div>
             <div className="self-end translate-x-2 sm:translate-x-4 md:translate-x-20 lg:translate-x-28">
               <SplashName
                 text="Wassie"
                 className="hero-name-right main-title text-6xl sm:text-8xl md:text-9xl lg:text-[11rem] leading-[0.85] text-[var(--accent)]"
-                gradient="conic-gradient(from 0deg, #2d9cdb, #a66cff, #ff5f6d, #ffc371, #6bcb77, #2d9cdb)"
+                color="var(--accent)"
               />
             </div>
           </div>
