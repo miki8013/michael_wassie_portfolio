@@ -103,24 +103,28 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Role */}
-          <div className="hero-sub pt-2 flex items-center justify-center gap-3">
-            <img
-              src="/profile/michael.png"
-              alt="Michael Wassie"
-              width={40}
-              height={40}
-              className="w-10 h-10 rounded-full object-cover border border-[var(--border-color)]"
-            />
-            <p className="tech-text text-base md:text-lg text-[var(--text-secondary)] tracking-[0.5em]">
-              Full Stack Developer
+          {/* Role + Bio sit on a frosted panel so they stay readable over whatever
+              color the drifting screenshots behind them happen to be. */}
+          <div className="backdrop-blur-md bg-[var(--background)]/70 rounded-2xl px-6 py-5 md:px-10 md:py-6 space-y-4">
+            {/* Role */}
+            <div className="hero-sub flex items-center justify-center gap-3">
+              <img
+                src="/profile/michael.png"
+                alt="Michael Wassie"
+                width={40}
+                height={40}
+                className="w-10 h-10 rounded-full object-cover border border-[var(--border-color)]"
+              />
+              <p className="tech-text text-base md:text-lg text-[var(--text-secondary)] tracking-[0.5em]">
+                Full Stack Developer
+              </p>
+            </div>
+
+            {/* Bio */}
+            <p className="hero-body text-base md:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed font-medium">
+              Computer Science graduate who enjoys building software. I've worked on e-commerce platforms, a Flutter pharmacy app, event systems, and WhatsApp integrated ordering solutions — with many more on the way.
             </p>
           </div>
-
-          {/* Bio */}
-          <p className="hero-body text-base md:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed font-medium">
-            Computer Science graduate who enjoys building software. I've worked on e-commerce platforms, a Flutter pharmacy app, event systems, and WhatsApp integrated ordering solutions — with many more on the way.
-          </p>
 
           {/* CTAs */}
           <div className="hero-cta flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 w-full px-4 sm:px-0">
