@@ -234,7 +234,7 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
       {/* Mobile layout: stacked card */}
       <div className="flex flex-col lg:hidden w-full cursor-pointer group px-4" onClick={handleClick}>
         {/* Image */}
-        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl mb-5">
+        <div data-snow className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl mb-5">
           <img
             src={project.images?.[0] || '/placeholder.jpg'}
             alt={project.title}
@@ -256,6 +256,7 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
       <div className="hidden lg:flex gap-10 items-start w-full cursor-pointer group" onClick={handleClick}>
         {/* LEFT — Image (70%) */}
         <motion.div
+          data-snow
           className="relative w-[60%] aspect-[16/8] overflow-hidden rounded-2xl"
           initial={{ opacity: 0, x: -100 }}
           whileInView={{ opacity: 1, x: 0 }}

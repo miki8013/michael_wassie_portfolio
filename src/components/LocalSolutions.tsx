@@ -64,6 +64,7 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
+              data-snow
               className="service-card group bg-[var(--card-bg)] border border-[var(--border-color)] rounded-2xl p-8"
             >
               <div className="w-10 h-10 rounded-xl bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] flex items-center justify-center text-[var(--accent)] mb-5">

@@ -6,6 +6,7 @@ import Services from '@/components/LocalSolutions';
 import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import Snow from '@/components/Snow';
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="min-h-screen">
+      <Snow />
       <Navbar />
       <Hero />
       <About />

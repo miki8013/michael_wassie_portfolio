@@ -105,13 +105,21 @@ const Hero = () => {
 
           {/* Role */}
           <div className="hero-sub pt-2 flex items-center justify-center gap-3">
-            <img
-              src="/profile/michael.png"
-              alt="Michael Wassie"
-              width={40}
-              height={40}
-              className="w-10 h-10 rounded-full object-cover border border-[var(--border-color)]"
-            />
+            <div className="relative shrink-0">
+              <img
+                src="/profile/michael.png"
+                alt="Michael Wassie"
+                width={56}
+                height={56}
+                className="w-14 h-14 rounded-full object-cover border border-[var(--border-color)]"
+              />
+              {/* Santa hat */}
+              <svg aria-hidden viewBox="0 0 48 36" className="absolute -top-[30px] -left-[2px] w-[60px] -rotate-6 pointer-events-none">
+                <path d="M9 28C11 14 20 4 29 5c8 1 11 9 13 17l-5-3c0 4 0 7 1 9Z" fill="#d62828" />
+                <rect x="5" y="25" width="36" height="9" rx="4.5" fill="#fff" />
+                <circle cx="41.5" cy="23" r="5" fill="#fff" />
+              </svg>
+            </div>
             <p className="tech-text text-base md:text-lg text-[var(--accent)] tracking-[0.5em]">
               Full Stack Developer
             </p>
