@@ -16,6 +16,8 @@ export default function Snow() {
         const canvas = canvasRef.current;
         const ctx = canvas?.getContext('2d');
         if (!canvas || !ctx) return;
+        // Holiday only: same switch as the Genna loading screen (see layout.tsx)
+        if (!document.documentElement.hasAttribute('data-genna')) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         let w = 0, h = 0, frame = 0, last = performance.now();

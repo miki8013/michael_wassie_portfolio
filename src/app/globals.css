@@ -421,3 +421,7 @@ section::before {
   opacity: 1;
   transform: none;
 }
+
+/* Santa hat: only during the holidays (data-genna is set in layout.tsx) */
+.santa-hat { display: none !important; }
+html[data-genna] .santa-hat { display: block !important; }
