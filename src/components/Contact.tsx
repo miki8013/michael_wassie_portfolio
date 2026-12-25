@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 import { Mail, Github, Linkedin, ArrowRight } from 'lucide-react';
 
 const Contact = () => {
-    const [form, setForm] = useState({ name: '', email: '', budget: '', message: '' });
+    const [form, setForm] = useState({ budget: '', message: '' });
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const subject = `Project inquiry from ${form.name}`;
-        const body = `Budget: ${form.budget || 'not specified'}\n\n${form.message}\n\nFrom: ${form.name} <${form.email}>`;
+        const subject = 'Project inquiry';
+        const body = `Budget: ${form.budget || 'not specified'}\n\n${form.message}`;
         window.location.href = `mailto:wassiemiki@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
 
@@ -66,16 +66,6 @@ const Contact = () => {
                         aria-label="Project inquiry"
                     >
                         <p className="tech-text text-xs tracking-[0.3em] text-[var(--accent)]">Start a project</p>
-                        <div className="grid gap-4 sm:grid-cols-2">
-                            <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--text-secondary)]">
-                                Name
-                                <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} />
-                            </label>
-                            <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--text-secondary)]">
-                                Email
-                                <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={input} />
-                            </label>
-                        </div>
                         <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--text-secondary)]">
                             Budget
                             <select value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className={input + " bg-[var(--card-bg)]"}>
