@@ -5,6 +5,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { Bungee, Plus_Jakarta_Sans, Unbounded } from "next/font/google";
 
 import { Analytics } from "@vercel/analytics/next";
+import GennaLoader from "@/components/GennaLoader";
 import ChromaticAberration from "@/components/ChromaticAberration";
 
 const bungee = Bungee({
@@ -154,12 +155,19 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='light'){document.documentElement.classList.add('light')}else{document.documentElement.classList.add('dark')}}catch(e){}})()`,
           }}
         />
+        {/* Genna loading screen: on until the end of 7 January 2027, Addis Ababa time */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(Date.now()<Date.parse('2027-01-08T00:00:00+03:00'))document.documentElement.setAttribute('data-genna','')`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body>
+        <GennaLoader />
         <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
           <ChromaticAberration />
           <ThemeToggle />
