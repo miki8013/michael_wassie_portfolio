@@ -21,11 +21,10 @@ const Navbar = () => {
         }, 300);
     };
 
-    // Highlight the link of the section currently on screen
     useEffect(() => {
         const handleScroll = () => {
             let current = '';
-            for (const id of ['#about', '#skills', '#services', '#projects', '#contact']) {
+            for (const id of ['#about', '#skills', '#services', '#projects', '#contributions', '#contact']) {
                 const el = document.querySelector(id);
                 if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
             }
@@ -37,11 +36,12 @@ const Navbar = () => {
     }, []);
 
     const navLinks = [
-        { name: 'About',    href: '#about'    },
-        { name: 'Skills',   href: '#skills'   },
+        { name: 'About', href: '#about' },
+        { name: 'Skills', href: '#skills' },
         { name: 'Services', href: '#services' },
         { name: 'Projects', href: '#projects' },
-        { name: 'Contact',  href: '#contact'  },
+        { name: 'Open Source', href: '#contributions' },
+        { name: 'Contact', href: '#contact' },
     ];
 
     const pill = 'rounded-full bg-[var(--card-bg)] border border-[var(--border-color)]';
@@ -49,7 +49,6 @@ const Navbar = () => {
     return (
         <nav className="fixed top-4 w-full z-50 px-4 md:px-6">
             <div className="container mx-auto max-w-5xl">
-                {/* Split bar: logo, centered links, resume */}
                 <div className="relative flex justify-between items-center z-[50]">
                     <a
                         href="#"
@@ -59,7 +58,6 @@ const Navbar = () => {
                         <img src="/micahelwassielogo.png" alt="MW Logo" className="h-8 w-8 object-contain" />
                     </a>
 
-                    {/* Desktop links */}
                     <div className={`${pill} hidden md:flex items-center h-12 px-1.5 gap-1`}>
                         {navLinks.map((link) => (
                             <a
@@ -92,8 +90,6 @@ const Navbar = () => {
                         >
                             Resume
                         </a>
-
-                        {/* Mobile toggle */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                             className={`${pill} md:hidden h-12 w-12 flex items-center justify-center text-[var(--text-primary)]`}
@@ -104,7 +100,6 @@ const Navbar = () => {
                     </div>
                 </div>
 
-                {/* Mobile menu */}
                 <AnimatePresence>
                     {isMobileMenuOpen && (
                         <motion.div
