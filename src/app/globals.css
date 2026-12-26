@@ -34,10 +34,10 @@
 }
 
 .dark {
-  --background: #080c10;
+  --background: #141413;
   --foreground: #ffffff;
-  --card-bg: #0f1419;
-  --border-color: rgba(255, 255, 255, 0.08);
+  --card-bg: #1e1e1c;
+  --border-color: rgba(255, 255, 255, 0.09);
   --accent: #10b981;
   --accent-secondary: #059669;
   --text-primary: #f8fafc;
@@ -80,17 +80,17 @@ html {
   100% { background-position: 25% 20%, 80% 85%; }
 }
 
-/* Dark mode — glowing orbs on near-black */
+/* Dark mode — Warm Graphite with subtle warm neutral sheen */
 body {
   color: var(--text-primary);
   font-family: var(--font-body);
   overflow-x: hidden;
   transition: color 0.25s ease;
-  background-color: #080c10;
+  background-color: #141413;
   position: relative;
 }
 
-/* Orb layer — fixed, no transform movement, only background-position shifts */
+/* Ambient layer — fixed, no transform movement, only background-position shifts */
 body::before,
 body::after {
   content: '';
@@ -100,20 +100,20 @@ body::after {
   z-index: 0;
 }
 
-/* Primary orb — emerald glow */
+/* Primary ambient sheen — soft warm stone */
 body::before {
   background:
-    radial-gradient(ellipse 60% 50% at 75% 70%, rgba(16, 185, 129, 0.13) 0%, transparent 70%),
-    radial-gradient(ellipse 45% 40% at 20% 30%, rgba(5, 150, 105, 0.10) 0%, transparent 65%);
+    radial-gradient(ellipse 60% 50% at 75% 70%, rgba(214, 211, 209, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 20% 30%, rgba(214, 211, 209, 0.04) 0%, transparent 65%);
   background-size: 200% 200%, 200% 200%;
   animation: orb-1 14s ease-in-out infinite;
 }
 
-/* Secondary orb */
+/* Secondary ambient sheen — muted taupe */
 body::after {
   background:
-    radial-gradient(ellipse 55% 45% at 25% 20%, rgba(16, 185, 129, 0.09) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 55% at 80% 85%, rgba(6, 95, 70, 0.12) 0%, transparent 60%);
+    radial-gradient(ellipse 55% 45% at 25% 20%, rgba(120, 113, 108, 0.04) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 55% at 80% 85%, rgba(120, 113, 108, 0.05) 0%, transparent 60%);
   background-size: 200% 200%, 200% 200%;
   animation: orb-2 18s ease-in-out infinite;
 }
@@ -152,14 +152,6 @@ section {
 
 section[id] {
   scroll-margin-top: 120px;
-}
-
-/* Dark mode — Warm Graphite background for non-hero sections only */
-.dark section[id] {
-  background-color: #141413;
-  background-image:
-    radial-gradient(ellipse 55% 45% at 15% 15%, rgba(214, 211, 209, 0.05) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 50% at 85% 85%, rgba(120, 113, 108, 0.04) 0%, transparent 60%);
 }
 
 section > .container {
@@ -429,7 +421,3 @@ section::before {
   opacity: 1;
   transform: none;
 }
-
-/* Santa hat: only during the holidays (data-genna is set in layout.tsx) */
-.santa-hat { display: none !important; }
-html[data-genna] .santa-hat { display: block !important; }
