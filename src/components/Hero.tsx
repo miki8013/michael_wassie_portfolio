@@ -148,7 +148,7 @@ const Hero = () => {
                 href="https://github.com/miki8013"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-icon-btn p-3 rounded bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] text-[var(--text-secondary)]"
+                className="hero-icon-btn w-12 h-12 flex items-center justify-center shrink-0 rounded bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] text-[var(--text-secondary)]"
                 aria-label="GitHub"
               >
                 <svg
@@ -173,7 +173,7 @@ const Hero = () => {
               </a>
               <a
                 href="mailto:wassiemiki@gmail.com"
-                className="hero-icon-btn p-3 rounded bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-red-400 hover:text-red-400 text-[var(--text-secondary)]"
+                className="hero-icon-btn w-12 h-12 flex items-center justify-center shrink-0 rounded bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-red-400 hover:text-red-400 text-[var(--text-secondary)]"
                 aria-label="Email"
               >
                 <svg
