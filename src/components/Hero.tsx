@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef } from 'react';
-import { ArrowRight, Github, Mail } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import TileWall from './TileWall';
 
 const TICKER_ITEMS = [
@@ -148,17 +148,71 @@ const Hero = () => {
                 href="https://github.com/miki8013"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] text-[var(--text-secondary)] transition-colors duration-200"
+                className="hero-icon-btn p-3 rounded bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] text-[var(--text-secondary)]"
                 aria-label="GitHub"
               >
-                <Github size={22} />
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  overflow="visible"
+                  aria-hidden="true"
+                >
+                  <g className="gh-bob">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                    <g className="gh-wave">
+                      <path d="M9 18c-4.51 2-5-2-7-2" />
+                    </g>
+                  </g>
+                </svg>
               </a>
               <a
                 href="mailto:wassiemiki@gmail.com"
-                className="p-3 rounded bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-red-400 hover:text-red-400 text-[var(--text-secondary)] transition-colors duration-200"
+                className="hero-icon-btn p-3 rounded bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-red-400 hover:text-red-400 text-[var(--text-secondary)]"
                 aria-label="Email"
               >
-                <Mail size={22} />
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  overflow="visible"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <clipPath id="hero-mail-clip">
+                      <rect x="0" y="-12" width="24" height="18.6" />
+                    </clipPath>
+                  </defs>
+                  <g className="mail-trail">
+                    <path d="M-1 11 H-4" strokeWidth="1.6" />
+                    <path d="M-0.5 15 H-3" strokeWidth="1.6" />
+                  </g>
+                  <g className="mail-send">
+                    <rect x="2" y="6" width="20" height="14" rx="2" fill="var(--card-bg)" />
+                    <path
+                      className="mail-flap"
+                      d="M2.6 7 L12 13.5 L21.4 7"
+                      fill="var(--card-bg)"
+                      strokeLinejoin="round"
+                    />
+                    <g clipPath="url(#hero-mail-clip)">
+                      <g className="mail-letter">
+                        <rect x="5.5" y="7" width="13" height="9" rx="1" fill="var(--card-bg)" strokeWidth="1.5" />
+                        <path d="M8.5 10.2 H15.5 M8.5 12.8 H13" strokeWidth="1.4" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
               </a>
             </div>
           </div>

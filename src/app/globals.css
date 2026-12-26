@@ -383,6 +383,79 @@ section::before {
   animation: cap-strokes 3s ease-out infinite;
 }
 
+/* ─── Hero GitHub & Email icon animations ─── */
+@keyframes gh-wave {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  58%           { transform: rotate(-22deg); }
+  66%           { transform: rotate(16deg); }
+  74%           { transform: rotate(-18deg); }
+  82%           { transform: rotate(12deg); }
+  90%           { transform: rotate(-6deg); }
+}
+@keyframes gh-bob {
+  0%, 50%, 100% { transform: rotate(0deg) translateY(0); }
+  62%           { transform: rotate(-5deg) translateY(-1px); }
+  76%           { transform: rotate(4deg) translateY(-0.5px); }
+  88%           { transform: rotate(-2deg) translateY(0); }
+}
+.gh-wave {
+  transform-box: view-box;
+  transform-origin: 9px 18px;
+  animation: gh-wave 3.4s ease-in-out infinite;
+}
+.gh-bob {
+  transform-box: view-box;
+  transform-origin: 12px 20px;
+  animation: gh-bob 3.4s ease-in-out infinite;
+}
+
+@keyframes mail-flap {
+  0%, 12%, 62%, 100% { transform: scaleY(1); }
+  22%, 50%           { transform: scaleY(-0.92); }
+}
+@keyframes mail-letter {
+  0%, 18%, 54%, 100% { opacity: 0; transform: translateY(2px); }
+  28%, 46%           { opacity: 1; transform: translateY(-6.5px); }
+}
+@keyframes mail-send {
+  0%, 60%, 86%, 100% { transform: translate(0, 0) rotate(0deg); }
+  68%                { transform: translate(-1.5px, 0.5px) rotate(3deg); }
+  76%                { transform: translate(3px, -2px) rotate(-6deg); }
+}
+@keyframes mail-trail {
+  0%, 66%, 84%, 100% { opacity: 0; transform: translateX(0); }
+  74%                { opacity: 0.9; transform: translateX(-1.5px); }
+}
+.mail-flap {
+  transform-box: view-box;
+  transform-origin: 12px 6.5px;
+  animation: mail-flap 3.8s ease-in-out 0.9s infinite;
+}
+.mail-letter {
+  animation: mail-letter 3.8s ease-in-out 0.9s infinite;
+}
+.mail-send {
+  transform-box: view-box;
+  transform-origin: 12px 13px;
+  animation: mail-send 3.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s infinite;
+}
+.mail-trail {
+  animation: mail-trail 3.8s ease-out 0.9s infinite;
+}
+
+.hero-icon-btn {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, color 0.2s ease;
+}
+.hero-icon-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-wave, .gh-bob, .mail-flap, .mail-letter, .mail-send, .mail-trail {
+    animation: none;
+  }
+}
+
 /* ─── Swirl (text gradient) ─── */
 @keyframes swirl {
   0%   { background-position: 0% 50%; }
