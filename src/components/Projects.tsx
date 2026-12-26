@@ -178,9 +178,9 @@ const projectMeta: Record<string, { stack: string; role: string }> = {
 
 const ProjectCard = ({ project, index, onClick }: { project: any; index: number; onClick: () => void }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.85);
+  const [scale, setScale] = useState(1);
   const [rotateX, setRotateX] = useState(0);
-  const [opacity, setOpacity] = useState(0.7);
+  const [opacity, setOpacity] = useState(1);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -188,6 +188,7 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
 
       const rect = cardRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
+      const isMobile = window.innerWidth < 1024;
       const cardCenter = rect.top + rect.height / 2;
       const viewportCenter = windowHeight / 2;
 
@@ -197,11 +198,12 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
       const normalized = Math.max(-1, Math.min(1, signedDistance / maxDistance));
       const absNormalized = Math.abs(normalized);
 
-      // Scale dips down hard the further a card rolls from center
-      const newScale = 1 - absNormalized * 0.42;
-      // Tilt the card like it's rolling over the top of a drum as it passes center
-      const newRotateX = normalized * -16;
-      const newOpacity = Math.max(0.35, 1 - absNormalized * 0.75);
+      // Keep mobile cards large and legible; preserve the stronger drum roll on desktop
+      const newScale = isMobile ? 1 - absNormalized * 0.06 : 1 - absNormalized * 0.42;
+      const newRotateX = isMobile ? normalized * -6 : normalized * -16;
+      const newOpacity = isMobile
+        ? Math.max(0.65, 1 - absNormalized * 0.35)
+        : Math.max(0.35, 1 - absNormalized * 0.75);
 
       setScale(newScale);
       setRotateX(newRotateX);
@@ -209,9 +211,13 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
     };
 
     window.addEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
     handleScroll(); // Initial check
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   const meta = projectMeta[project.title] ?? { stack: "WEB DEVELOPMENT", role: "FULL STACK" };
@@ -232,13 +238,13 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
       }}
     >
       {/* Mobile layout: stacked card */}
-      <div className="flex flex-col lg:hidden w-full cursor-pointer group px-4" onClick={handleClick}>
+      <div className="flex flex-col lg:hidden w-full cursor-pointer group" onClick={handleClick}>
         {/* Image */}
-        <div data-snow className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl mb-5">
+        <div data-snow className="relative w-full overflow-hidden rounded-2xl mb-5 bg-[var(--card-bg)] flex items-center justify-center">
           <img
             src={project.images?.[0] || '/placeholder.jpg'}
             alt={project.title}
-            className="w-full h-full object-cover rounded-2xl"
+            className="w-full h-auto max-h-[70vh] object-contain rounded-2xl block"
           />
         </div>
         {/* Text */}
