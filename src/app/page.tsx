@@ -4,6 +4,7 @@ import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Services from '@/components/LocalSolutions';
 import Projects from '@/components/Projects';
+import OpenSourceContributions from '@/components/OpenSourceContributions';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import type { Metadata } from "next";
@@ -46,6 +47,7 @@ export default function Home() {
       <Skills />
       <Services />
       <Projects />
+      <OpenSourceContributions />
       <Contact />
       <Footer />
     </main>
