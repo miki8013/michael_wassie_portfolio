@@ -177,41 +177,56 @@ const projectMeta: Record<string, { stack: string; role: string }> = {
 };
 
 const ProjectCard = ({ project, index, onClick }: { project: any; index: number; onClick: () => void }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.85);
-  const [rotateX, setRotateX] = useState(0);
-  const [opacity, setOpacity] = useState(0.7);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const wheelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!cardRef.current) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
 
-      const rect = cardRef.current.getBoundingClientRect();
+    let rafId = 0;
+
+    const updateWheel = () => {
+      if (!wrapperRef.current || !wheelRef.current) return;
+
+      const rect = wrapperRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
       const cardCenter = rect.top + rect.height / 2;
       const viewportCenter = windowHeight / 2;
 
-      // Signed distance from center of viewport: negative above, positive below
+      // Signed distance from viewport center: negative above, positive below
       const signedDistance = cardCenter - viewportCenter;
-      const maxDistance = windowHeight * 0.75;
+      const maxDistance = windowHeight * 0.65;
       const normalized = Math.max(-1, Math.min(1, signedDistance / maxDistance));
       const absNormalized = Math.abs(normalized);
 
-      // Scale dips down hard the further a card rolls from center
-      const newScale = 1 - absNormalized * 0.42;
-      // Tilt the card like it's rolling over the top of a drum as it passes center
-      const newRotateX = normalized * -16;
-      const newOpacity = Math.max(0.35, 1 - absNormalized * 0.75);
+      // Cylindrical wheel/drum physics: tilt away, recede in depth, and hug the rim
+      const curved = Math.pow(absNormalized, 1.35);
+      const rotateX = normalized * -54;
+      const scale = 1 - curved * 0.42;
+      const translateZ = -curved * 260;
+      const translateY = -normalized * curved * 32;
+      const opacity = Math.max(0.22, 1 - curved * 0.78);
 
-      setScale(newScale);
-      setRotateX(newRotateX);
-      setOpacity(newOpacity);
+      wheelRef.current.style.transform =
+        `perspective(750px) translateY(${translateY.toFixed(1)}px) translateZ(${translateZ.toFixed(1)}px) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      wheelRef.current.style.opacity = opacity.toFixed(3);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial check
+    const onScrollOrResize = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateWheel);
+    };
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    updateWheel();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
   }, []);
 
   const meta = projectMeta[project.title] ?? { stack: "WEB DEVELOPMENT", role: "FULL STACK" };
@@ -222,15 +237,12 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
   };
 
   return (
-    <div
-      ref={cardRef}
-      className="w-full py-6 md:py-12 transition-transform duration-300 ease-out flex justify-center"
-      style={{
-        transform: `perspective(1200px) scale(${scale}) rotateX(${rotateX}deg)`,
-        transformOrigin: 'center center',
-        opacity,
-      }}
-    >
+    <div ref={wrapperRef} className="w-full py-6 md:py-12 flex justify-center">
+      <div
+        ref={wheelRef}
+        className="w-full flex justify-center will-change-transform"
+        style={{ transformOrigin: 'center center' }}
+      >
       {/* Mobile layout: stacked card */}
       <div className="flex flex-col lg:hidden w-full cursor-pointer group px-4" onClick={handleClick}>
         {/* Image */}
@@ -290,6 +302,7 @@ const ProjectCard = ({ project, index, onClick }: { project: any; index: number;
 
           <div className="w-12 h-0.5 bg-[var(--accent)]" />
         </motion.div>
+      </div>
       </div>
     </div>
   );
