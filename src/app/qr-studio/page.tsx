@@ -40,7 +40,7 @@ export default function QRStudioPage() {
       new window.QRCode(qrRef.current, {
         text: value.trim(), width: SIZE, height: SIZE,
         colorDark: foreground, colorLight: background,
-        correctLevel: window.QRCode.CorrectLevel?.H ?? 2,
+        correctLevel: 2,
       });
     } catch { setMessage("This content could not be encoded. Try a shorter value."); }
   }, [value, foreground, background, scriptReady]);
