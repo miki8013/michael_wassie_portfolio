@@ -14,6 +14,16 @@ const contributions = [
     repositoryUrl: "https://github.com/VefkHQ/vefkit",
     number: "#233",
   },
+  {
+    project: "Odoo Community Association: l10n-ethiopia",
+    repository: "OCA/l10n-ethiopia",
+    title: "Ethiopia timezone module migrated to Odoo 20.0",
+    description:
+      "Migrated the l10n_et_tz module to Odoo 20.0. It sets the default timezone to Africa/Addis_Ababa for partners and the root and admin users, with tests, and passes the repository's pre-commit checks.",
+    pullRequest: "https://github.com/OCA/l10n-ethiopia/pull/31",
+    repositoryUrl: "https://github.com/OCA/l10n-ethiopia",
+    number: "#31",
+  },
 ];
 
 export default function OpenSourceContributions() {
