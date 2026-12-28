@@ -15,6 +15,16 @@ const contributions = [
     number: "#233",
   },
   {
+    project: "Vefkit",
+    repository: "VefkHQ/vefkit",
+    title: "DigitalOcean API token support",
+    description:
+      "Contributed support for DigitalOcean API tokens to the Vefkit project.",
+    pullRequest: "https://github.com/VefkHQ/vefkit/pull/234",
+    repositoryUrl: "https://github.com/VefkHQ/vefkit",
+    number: "#234",
+  },
+  {
     project: "Odoo Community Association: l10n-ethiopia",
     repository: "OCA/l10n-ethiopia",
     title: "Ethiopia timezone module migrated to Odoo 20.0",
