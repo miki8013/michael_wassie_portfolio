@@ -48,7 +48,6 @@ export default function OpenSourceContributions() {
           className="mb-14"
         >
           <span className="accent-line mb-4" />
-          <p className="title-tag mb-4">Community work</p>
           <h2 className="main-title text-5xl md:text-7xl lg:text-8xl text-[var(--text-primary)]">
             Open Source
           </h2>
