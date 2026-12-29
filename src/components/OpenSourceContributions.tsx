@@ -13,6 +13,7 @@ const contributions = [
     pullRequest: "https://github.com/VefkHQ/vefkit/pull/233",
     repositoryUrl: "https://github.com/VefkHQ/vefkit",
     number: "#233",
+    status: "Merged",
   },
   {
     project: "Vefkit",
@@ -23,6 +24,16 @@ const contributions = [
     pullRequest: "https://github.com/VefkHQ/vefkit/pull/234",
     repositoryUrl: "https://github.com/VefkHQ/vefkit",
     number: "#234",
+    status: "Merged",
+  },
+  {
+    project: "Ethiopian Calendar for Odoo",
+    repository: "miki8013/odoo-ethiopian-calendar",
+    title: "Ethiopian Calendar for Odoo",
+    description:
+      "An open-source Odoo addon bringing Ethiopian calendar dates, month navigation, and date input to Odoo while keeping Gregorian values in storage. Includes compatibility branches for Odoo 18, 19, and 20.",
+    repositoryUrl: "https://github.com/miki8013/odoo-ethiopian-calendar",
+    status: "Open-source project",
   },
   {
     project: "Odoo Community Association: l10n-ethiopia",
@@ -33,6 +44,7 @@ const contributions = [
     pullRequest: "https://github.com/OCA/l10n-ethiopia/pull/31",
     repositoryUrl: "https://github.com/OCA/l10n-ethiopia",
     number: "#31",
+    status: "Merged",
   },
 ];
 
@@ -69,7 +81,7 @@ export default function OpenSourceContributions() {
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-5">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="tag-pill">Merged</span>
+                    <span className="tag-pill">{contribution.status || "Merged"}</span>
                     <span className="tech-text text-xs text-[var(--text-muted)]">
                       {contribution.repository}
                     </span>
@@ -82,7 +94,7 @@ export default function OpenSourceContributions() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-4 shrink-0">
-                  <a
+                  {contribution.pullRequest && <a
                     href={contribution.pullRequest}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -91,7 +103,7 @@ export default function OpenSourceContributions() {
                     <GitPullRequest size={17} />
                     Pull request {contribution.number}
                     <ArrowUpRight size={15} />
-                  </a>
+                  </a>}
                   <a
                     href={contribution.repositoryUrl}
                     target="_blank"
