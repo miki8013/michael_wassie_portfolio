@@ -164,6 +164,24 @@ const additionalProjects = [
     link: "https://t.me/QuesanBot",
     telegramBot: true,
   },
+  {
+    title: "Ethiopian Calendar for Odoo",
+    description: "Open-source Ethiopian calendar support for Odoo date pickers and date fields. Displays Ethiopian months and dates in the interface while preserving Gregorian values in the database.",
+    problem: "Odoo's standard date picker uses the Gregorian calendar, which makes everyday date entry less natural for organizations working with the Ethiopian calendar.",
+    solution: "An Odoo addon that adds Ethiopian calendar navigation, Ethiopian date formatting and parsing, and configurable Amharic or English month names without changing stored date values.",
+    features: [
+      "Ethiopian month and day navigation in Odoo date pickers.",
+      "Ethiopian date formatting and input for date and datetime fields.",
+      "Amharic, English, or interface-language month names.",
+      "Gregorian storage for compatibility with Odoo reports and integrations.",
+      "Separate compatibility branches for Odoo 18, 19, and 20.",
+      "Automated date conversion and formatting tests."
+    ],
+    images: [],
+    link: "https://github.com/miki8013/odoo-ethiopian-calendar",
+    github: "https://github.com/miki8013/odoo-ethiopian-calendar"
+  },
+
 ];
 
 const projectMeta: Record<string, { stack: string; role: string }> = {
@@ -174,6 +192,7 @@ const projectMeta: Record<string, { stack: string; role: string }> = {
   "Zemen Events":      { stack: "REACT, NODE.JS, POSTGRESQL",     role: "FULL STACK DEVELOPMENT" },
   "Global Weather Bot":{ stack: "NODE.JS, TELEGRAM API",          role: "BOT DEVELOPMENT"        },
   "Quesa ChatBot":     { stack: "NODE.JS, TELEGRAM BOT API",      role: "BOT DEVELOPMENT"        },
+  "Ethiopian Calendar for Odoo": { stack: "ODOO, JAVASCRIPT, PYTHON", role: "OPEN SOURCE DEVELOPMENT" },
 };
 
 const ProjectCard = ({ project, index, onClick }: { project: any; index: number; onClick: () => void }) => {
