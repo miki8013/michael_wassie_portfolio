@@ -179,7 +179,7 @@ const additionalProjects = [
     ],
     images: [],
     link: "https://github.com/miki8013/odoo-ethiopian-calendar",
-    github: "https://github.com/miki8013/odoo-ethiopian-calendar"
+    openSource: true
   },
 
 ];
