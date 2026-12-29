@@ -21,6 +21,7 @@ interface ProjectModalProps {
         github?: string;
         telegramBot?: boolean;
         playStore?: boolean;
+        openSource?: boolean;
     } | null;
     isOpen: boolean;
     onClose: () => void;
