@@ -26,6 +26,8 @@ Personal portfolio and project showcase for **Michael Wassie**, a software devel
 
 For more projects, demos, and background, visit the [portfolio website](https://michaelwassie.online).
 
+| **Ethiopian Calendar for Odoo** | Open-source Odoo addon for Ethiopian date pickers and date fields, with Ethiopian date input and Gregorian storage. | [Source](https://github.com/miki8013/odoo-ethiopian-calendar) |
+
 ## Portfolio codebase
 
 This repository contains the portfolio website built with Next.js, React, TypeScript, and Tailwind CSS.
