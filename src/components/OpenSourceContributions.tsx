@@ -36,6 +36,17 @@ const contributions = [
     status: "Open-source project",
   },
   {
+    project: "Odoo",
+    repository: "odoo/odoo",
+    title: "Ethiopian withholding tax report",
+    description:
+      "Contributed to Odoo's Ethiopian localization with an improvement to withholding tax reporting.",
+    pullRequest: "https://github.com/odoo/odoo/pull/313398",
+    repositoryUrl: "https://github.com/odoo/odoo",
+    number: "#313398",
+    status: "Approved",
+  },
+  {
     project: "Odoo Community Association: l10n-ethiopia",
     repository: "OCA/l10n-ethiopia",
     title: "Ethiopia timezone module migrated to Odoo 20.0",
